@@ -44,7 +44,7 @@ pty = [
     "websockets>=14,<17",
 ]
 aiohttp = [
-    "httpx-aiohttp>=0.1.9,<0.3",
+    "httpx-aiohttp>=0.1.9,<0.4",
 ]
 
 [dependency-groups]
