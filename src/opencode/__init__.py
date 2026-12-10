@@ -141,7 +141,7 @@ from ._base_client import AsyncPaginator  # noqa: E402
 Client = Opencode  # type: ignore[misc]
 AsyncClient = AsyncOpencode  # type: ignore[misc]
 
-API_VERSION = "2.1.2"
+API_VERSION = "2.5.1"
 """The OpenCode server version this client was generated from."""
 
 __all__ += [  # noqa: PLE0605

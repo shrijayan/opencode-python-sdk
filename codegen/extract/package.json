@@ -7,8 +7,8 @@
     "extract": "bun run extract.ts"
   },
   "dependencies": {
-    "@opencode/protocol": "2.1.2",
-    "effect": "4.0.1",
+    "@opencode/protocol": "2.5.1",
+    "effect": "4.1.0",
     "prettier": "3.6.2"
   }
 }
