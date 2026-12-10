@@ -23,7 +23,9 @@ from opencode.types.shared import (
     SessionTransferData,
     SessionInboxSynthetic,
     SessionInboxCompaction,
+    SessionContextUsageInfo,
     SessionInterruptResponse,
+    SessionContextUsageRawInfo,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -276,6 +278,9 @@ class TestSession:
                         "text": "string",
                     },
                     "name": "string",
+                    "source": {
+                        "type": "inline",
+                    },
                     "uri": "string",
                 }
             ],
@@ -412,6 +417,99 @@ class TestSession:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `session_id` but received ''"):
             client.session.with_raw_response.context(
                 "",
+            )
+
+    @parametrize
+    def test_method_context_raw(self, client: Opencode) -> None:
+        session = client.session.context_raw(
+            session_id="sessionID",
+        )
+        assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+    @parametrize
+    def test_method_context_raw_with_all_params(self, client: Opencode) -> None:
+        session = client.session.context_raw(
+            session_id="sessionID",
+            include_prompt=True,
+        )
+        assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+    @parametrize
+    def test_raw_response_context_raw(self, client: Opencode) -> None:
+        response = client.session.with_raw_response.context_raw(
+            session_id="sessionID",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        session = response.parse()
+        assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+    @parametrize
+    def test_streaming_response_context_raw(self, client: Opencode) -> None:
+        with client.session.with_streaming_response.context_raw(
+            session_id="sessionID",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            session = response.parse()
+            assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_context_raw(self, client: Opencode) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `session_id` but received ''"):
+            client.session.with_raw_response.context_raw(
+                session_id="",
+            )
+
+    @parametrize
+    def test_method_context_usage(self, client: Opencode) -> None:
+        session = client.session.context_usage(
+            session_id="sessionID",
+        )
+        assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+    @parametrize
+    def test_method_context_usage_with_all_params(self, client: Opencode) -> None:
+        session = client.session.context_usage(
+            session_id="sessionID",
+            include_text=True,
+            top_items=0,
+        )
+        assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+    @parametrize
+    def test_raw_response_context_usage(self, client: Opencode) -> None:
+        response = client.session.with_raw_response.context_usage(
+            session_id="sessionID",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        session = response.parse()
+        assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+    @parametrize
+    def test_streaming_response_context_usage(self, client: Opencode) -> None:
+        with client.session.with_streaming_response.context_usage(
+            session_id="sessionID",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            session = response.parse()
+            assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_path_params_context_usage(self, client: Opencode) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `session_id` but received ''"):
+            client.session.with_raw_response.context_usage(
+                session_id="",
             )
 
     @parametrize
@@ -715,6 +813,7 @@ class TestSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -726,6 +825,7 @@ class TestSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -785,6 +885,7 @@ class TestSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -796,6 +897,7 @@ class TestSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -858,6 +960,7 @@ class TestSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -869,6 +972,7 @@ class TestSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -932,6 +1036,7 @@ class TestSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -943,6 +1048,7 @@ class TestSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -1151,6 +1257,9 @@ class TestSession:
                         "text": "string",
                     },
                     "name": "string",
+                    "source": {
+                        "type": "inline",
+                    },
                     "uri": "string",
                 }
             ],
@@ -1865,6 +1974,9 @@ class TestAsyncSession:
                         "text": "string",
                     },
                     "name": "string",
+                    "source": {
+                        "type": "inline",
+                    },
                     "uri": "string",
                 }
             ],
@@ -2001,6 +2113,99 @@ class TestAsyncSession:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `session_id` but received ''"):
             await async_client.session.with_raw_response.context(
                 "",
+            )
+
+    @parametrize
+    async def test_method_context_raw(self, async_client: AsyncOpencode) -> None:
+        session = await async_client.session.context_raw(
+            session_id="sessionID",
+        )
+        assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+    @parametrize
+    async def test_method_context_raw_with_all_params(self, async_client: AsyncOpencode) -> None:
+        session = await async_client.session.context_raw(
+            session_id="sessionID",
+            include_prompt=True,
+        )
+        assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+    @parametrize
+    async def test_raw_response_context_raw(self, async_client: AsyncOpencode) -> None:
+        response = await async_client.session.with_raw_response.context_raw(
+            session_id="sessionID",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        session = await response.parse()
+        assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_context_raw(self, async_client: AsyncOpencode) -> None:
+        async with async_client.session.with_streaming_response.context_raw(
+            session_id="sessionID",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            session = await response.parse()
+            assert_matches_type(SessionContextUsageRawInfo, session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_context_raw(self, async_client: AsyncOpencode) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `session_id` but received ''"):
+            await async_client.session.with_raw_response.context_raw(
+                session_id="",
+            )
+
+    @parametrize
+    async def test_method_context_usage(self, async_client: AsyncOpencode) -> None:
+        session = await async_client.session.context_usage(
+            session_id="sessionID",
+        )
+        assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+    @parametrize
+    async def test_method_context_usage_with_all_params(self, async_client: AsyncOpencode) -> None:
+        session = await async_client.session.context_usage(
+            session_id="sessionID",
+            include_text=True,
+            top_items=0,
+        )
+        assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+    @parametrize
+    async def test_raw_response_context_usage(self, async_client: AsyncOpencode) -> None:
+        response = await async_client.session.with_raw_response.context_usage(
+            session_id="sessionID",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        session = await response.parse()
+        assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_context_usage(self, async_client: AsyncOpencode) -> None:
+        async with async_client.session.with_streaming_response.context_usage(
+            session_id="sessionID",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            session = await response.parse()
+            assert_matches_type(SessionContextUsageInfo, session, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_path_params_context_usage(self, async_client: AsyncOpencode) -> None:
+        with pytest.raises(ValueError, match=r"Expected a non-empty value for `session_id` but received ''"):
+            await async_client.session.with_raw_response.context_usage(
+                session_id="",
             )
 
     @parametrize
@@ -2304,6 +2509,7 @@ class TestAsyncSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -2315,6 +2521,7 @@ class TestAsyncSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -2374,6 +2581,7 @@ class TestAsyncSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -2385,6 +2593,7 @@ class TestAsyncSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -2447,6 +2656,7 @@ class TestAsyncSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -2458,6 +2668,7 @@ class TestAsyncSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -2521,6 +2732,7 @@ class TestAsyncSession:
                             "additions": 0,
                             "deletions": 0,
                             "file": "string",
+                            "more": True,
                             "patch": "string",
                             "status": "added",
                         }
@@ -2532,6 +2744,7 @@ class TestAsyncSession:
                 "subpath": "string",
                 "time": {
                     "archived": 0,
+                    "busy": 0,
                     "created": 0,
                     "idle": 0,
                     "updated": 0,
@@ -2740,6 +2953,9 @@ class TestAsyncSession:
                         "text": "string",
                     },
                     "name": "string",
+                    "source": {
+                        "type": "inline",
+                    },
                     "uri": "string",
                 }
             ],

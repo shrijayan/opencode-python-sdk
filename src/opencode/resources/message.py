@@ -77,9 +77,9 @@ class MessageResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SyncCursorPage[SessionMessageInfo]:
         """
-        Retrieve projected messages for a session, optionally filtered by type. Items
-        keep the requested order across pages; use cursor.next or cursor.previous to
-        move through the ordered timeline, passing the same type filter on each page.
+        List a session's messages, optionally filtered by type. Follow cursor.next or
+        cursor.previous with the same type filter. Items still in the inbox aren't
+        included.
 
         Args:
           limit: Maximum number of messages to return. When omitted, the endpoint returns its
@@ -174,9 +174,9 @@ class AsyncMessageResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> AsyncPaginator[SessionMessageInfo, AsyncCursorPage[SessionMessageInfo]]:
         """
-        Retrieve projected messages for a session, optionally filtered by type. Items
-        keep the requested order across pages; use cursor.next or cursor.previous to
-        move through the ordered timeline, passing the same type filter on each page.
+        List a session's messages, optionally filtered by type. Follow cursor.next or
+        cursor.previous with the same type filter. Items still in the inbox aren't
+        included.
 
         Args:
           limit: Maximum number of messages to return. When omitted, the endpoint returns its

@@ -108,8 +108,9 @@ class PersistentPtyResource(SyncAPIResource):
         self,
         pty_id: PtyID,
         *,
-        size: persistent_pty_update_params.Size,
         attachment_id: str | Omit = omit,
+        size: persistent_pty_update_params.Size | Omit = omit,
+        title: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -118,6 +119,10 @@ class PersistentPtyResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersistentPtyInfo:
         """
+        Resize when size is present and rename when title is present; a null title
+        clears the user title so the shell's title shows again. Renaming fails with 501
+        while the terminal service predates renaming.
+
         Args:
           extra_headers: Send extra headers
 
@@ -133,8 +138,9 @@ class PersistentPtyResource(SyncAPIResource):
             path_template("/api/experimental/persistent-pty/{pty_id}", pty_id=pty_id),
             body=maybe_transform(
                 {
-                    "size": size,
                     "attachment_id": attachment_id,
+                    "size": size,
+                    "title": title,
                 },
                 persistent_pty_update_params.PersistentPtyUpdateParams,
             ),
@@ -485,8 +491,9 @@ class AsyncPersistentPtyResource(AsyncAPIResource):
         self,
         pty_id: PtyID,
         *,
-        size: persistent_pty_update_params.Size,
         attachment_id: str | Omit = omit,
+        size: persistent_pty_update_params.Size | Omit = omit,
+        title: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -495,6 +502,10 @@ class AsyncPersistentPtyResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> PersistentPtyInfo:
         """
+        Resize when size is present and rename when title is present; a null title
+        clears the user title so the shell's title shows again. Renaming fails with 501
+        while the terminal service predates renaming.
+
         Args:
           extra_headers: Send extra headers
 
@@ -510,8 +521,9 @@ class AsyncPersistentPtyResource(AsyncAPIResource):
             path_template("/api/experimental/persistent-pty/{pty_id}", pty_id=pty_id),
             body=await async_maybe_transform(
                 {
-                    "size": size,
                     "attachment_id": attachment_id,
+                    "size": size,
+                    "title": title,
                 },
                 persistent_pty_update_params.PersistentPtyUpdateParams,
             ),

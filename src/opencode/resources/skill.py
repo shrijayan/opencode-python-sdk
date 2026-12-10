@@ -6,9 +6,9 @@ from typing import Optional
 
 import httpx
 
-from ..types import skill_list_params
-from .._types import Body, Omit, Query, Headers, NotGiven, omit, not_given
-from .._utils import maybe_transform, async_maybe_transform
+from ..types import skill_file_params, skill_list_params
+from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
+from .._utils import path_template, maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import (
@@ -19,6 +19,7 @@ from .._response import (
 )
 from .._base_client import make_request_options
 from ..types.skill_list_response import SkillListResponse
+from ..types.shared_params.skill_id import SkillID
 
 __all__ = ["SkillResource", "AsyncSkillResource"]
 
@@ -78,6 +79,50 @@ class SkillResource(SyncAPIResource):
             cast_to=SkillListResponse,
         )
 
+    def file(
+        self,
+        path: str,
+        *,
+        skill_id: SkillID,
+        location: Optional[skill_file_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Read one file of a skill, loading it when the skill serves it on demand.
+        SKILL.md returns the body without frontmatter. Experimental: may change without
+        compatibility guarantees.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not skill_id:
+            raise ValueError(f"Expected a non-empty value for `skill_id` but received {skill_id!r}")
+        if not path:
+            raise ValueError(f"Expected a non-empty value for `path` but received {path!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._get(
+            path_template("/api/experimental/skill/{skill_id}/file/{path}", skill_id=skill_id, path=path),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"location": location}, skill_file_params.SkillFileParams),
+            ),
+            cast_to=NoneType,
+        )
+
 
 class AsyncSkillResource(AsyncAPIResource):
     @cached_property
@@ -134,6 +179,50 @@ class AsyncSkillResource(AsyncAPIResource):
             cast_to=SkillListResponse,
         )
 
+    async def file(
+        self,
+        path: str,
+        *,
+        skill_id: SkillID,
+        location: Optional[skill_file_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Read one file of a skill, loading it when the skill serves it on demand.
+        SKILL.md returns the body without frontmatter. Experimental: may change without
+        compatibility guarantees.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not skill_id:
+            raise ValueError(f"Expected a non-empty value for `skill_id` but received {skill_id!r}")
+        if not path:
+            raise ValueError(f"Expected a non-empty value for `path` but received {path!r}")
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._get(
+            path_template("/api/experimental/skill/{skill_id}/file/{path}", skill_id=skill_id, path=path),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"location": location}, skill_file_params.SkillFileParams),
+            ),
+            cast_to=NoneType,
+        )
+
 
 class SkillResourceWithRawResponse:
     def __init__(self, skill: SkillResource) -> None:
@@ -141,6 +230,9 @@ class SkillResourceWithRawResponse:
 
         self.list = to_raw_response_wrapper(
             skill.list,
+        )
+        self.file = to_raw_response_wrapper(
+            skill.file,
         )
 
 
@@ -151,6 +243,9 @@ class AsyncSkillResourceWithRawResponse:
         self.list = async_to_raw_response_wrapper(
             skill.list,
         )
+        self.file = async_to_raw_response_wrapper(
+            skill.file,
+        )
 
 
 class SkillResourceWithStreamingResponse:
@@ -160,6 +255,9 @@ class SkillResourceWithStreamingResponse:
         self.list = to_streamed_response_wrapper(
             skill.list,
         )
+        self.file = to_streamed_response_wrapper(
+            skill.file,
+        )
 
 
 class AsyncSkillResourceWithStreamingResponse:
@@ -168,4 +266,7 @@ class AsyncSkillResourceWithStreamingResponse:
 
         self.list = async_to_streamed_response_wrapper(
             skill.list,
+        )
+        self.file = async_to_streamed_response_wrapper(
+            skill.file,
         )

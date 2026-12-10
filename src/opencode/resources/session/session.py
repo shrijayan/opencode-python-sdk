@@ -51,9 +51,11 @@ from ...types import (
     session_generate_params,
     session_interrupt_params,
     session_synthetic_params,
+    session_context_raw_params,
     session_environment_params,
     session_switch_agent_params,
     session_switch_model_params,
+    session_context_usage_params,
 )
 from .message import (
     MessageResource,
@@ -107,9 +109,11 @@ from ...types.shared_params.session_metadata import SessionMetadata
 from ...types.shared.session_inbox_compaction import SessionInboxCompaction
 from ...types.shared_params.permission_ruleset import PermissionRuleset
 from ...types.shared_params.session_message_id import SessionMessageID
+from ...types.shared.session_context_usage_info import SessionContextUsageInfo
 from ...types.shared.session_interrupt_response import SessionInterruptResponse
 from ...types.shared_params.location_public_ref import LocationPublicRef
 from ...types.shared_params.session_inbox_delivery import SessionInboxDelivery
+from ...types.shared.session_context_usage_raw_info import SessionContextUsageRawInfo
 from ...types.shared_params.prompt_agent_attachment import PromptAgentAttachment
 from ...types.shared_params.prompt_input_file_attachment import PromptInputFileAttachment
 from ...types.shared_params.prompt_input_skill_attachment import PromptInputSkillAttachment
@@ -180,6 +184,22 @@ class SessionResource(SyncAPIResource):
         session at its parent's location.
 
         Args:
+          id: If a session with this ID already exists, it is returned unchanged, so retries
+              are safe.
+
+          location: Defaults to the server's working directory. Ignored when parentID is set.
+
+          metadata: Opaque to OpenCode. Child sessions inherit the parent's metadata unless you pass
+              your own.
+
+          parent_id: Creates a child session at the parent's location. Each time the child finishes
+              running, it sends its last reply to the parent as a `<background-result
+              kind="subagent">` message and wakes the parent, unless the parent has a staged
+              revert.
+
+          permissions: Applied on top of the agent's rules. Child sessions inherit the parent's rules
+              unless you pass your own.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -337,8 +357,8 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionActiveResponse:
         """
-        Retrieve foreground Session drains currently owned by this OpenCode process.
-        Sessions absent from the result are inactive.
+        List the sessions whose agent is running right now in this server process.
+        Sessions missing from the result are idle.
         """
         return self._get(
             "/api/session/active",
@@ -405,9 +425,12 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Execute a slash command callback immediately.
+        Run a named command in the session. Most commands send a prompt, so like
+        session.prompt this returns before the agent finishes.
 
         Args:
+          text: The command's arguments.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -452,8 +475,8 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInboxCompaction:
         """
-        Durably admit a session compaction request. Steers by default: it runs at the
-        next step boundary instead of waiting behind queued prompts.
+        Queue a summary of the session's history. Steers by default: it runs before the
+        next model call, ahead of queued messages.
 
         Args:
           extra_headers: Send extra headers
@@ -521,6 +544,97 @@ class SessionResource(SyncAPIResource):
                 post_parser=DataWrapper[SessionContextResponse]._unwrapper,
             ),
             cast_to=cast(Type[SessionContextResponse], DataWrapper[SessionContextResponse]),
+        )
+
+    def context_raw(
+        self,
+        session_id: SessionID,
+        *,
+        include_prompt: Optional[bool] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SessionContextUsageRawInfo:
+        """
+        Experimental: may change without compatibility guarantees. Return a lightweight
+        wire-ordered index of system prompt slices, tool definitions, and active epoch
+        messages.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not session_id:
+            raise ValueError(f"Expected a non-empty value for `session_id` but received {session_id!r}")
+        return self._get(
+            path_template("/api/experimental/session/{session_id}/context/raw", session_id=session_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {"include_prompt": include_prompt}, session_context_raw_params.SessionContextRawParams
+                ),
+                post_parser=DataWrapper[SessionContextUsageRawInfo]._unwrapper,
+            ),
+            cast_to=cast(Type[SessionContextUsageRawInfo], DataWrapper[SessionContextUsageRawInfo]),
+        )
+
+    def context_usage(
+        self,
+        session_id: SessionID,
+        *,
+        include_text: Optional[bool] | Omit = omit,
+        top_items: Optional[int] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SessionContextUsageInfo:
+        """
+        Experimental: may change without compatibility guarantees. Compute per-step
+        provider-delta context occupancy and bucket breakdown for a session's active
+        epoch.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not session_id:
+            raise ValueError(f"Expected a non-empty value for `session_id` but received {session_id!r}")
+        return self._get(
+            path_template("/api/experimental/session/{session_id}/context/usage", session_id=session_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "include_text": include_text,
+                        "top_items": top_items,
+                    },
+                    session_context_usage_params.SessionContextUsageParams,
+                ),
+                post_parser=DataWrapper[SessionContextUsageInfo]._unwrapper,
+            ),
+            cast_to=cast(Type[SessionContextUsageInfo], DataWrapper[SessionContextUsageInfo]),
         )
 
     def diff(
@@ -673,8 +787,8 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInfo:
         """
-        Create a child session by copying projected history before a message. Omit
-        before to copy the full history.
+        Create a child session with this session's history before a message. Omit before
+        to copy the full history.
 
         Args:
           extra_headers: Send extra headers
@@ -714,7 +828,7 @@ class SessionResource(SyncAPIResource):
     ) -> SessionGenerateResponse:
         """
         Generate transient text from the current session context without mutating
-        session history.
+        session history. Its tokens and cost count toward the session's totals.
 
         Args:
           extra_headers: Send extra headers
@@ -837,11 +951,9 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInterruptResponse:
         """
-        Interrupt active execution owned by this OpenCode process. Returns
-        interrupted=true when an active execution was interrupted and false for the idle
-        no-op. When resume=true, execution resumes pending steering input and
-        next-in-line control items (manual compaction, moves) while queued prompts
-        remain parked.
+        Stop the session's agent if it is running in this server process;
+        interrupted=false means nothing was running. With resume=true it continues with
+        pending steer items, compaction and moves, while queued messages keep waiting.
 
         Args:
           extra_headers: Send extra headers
@@ -976,10 +1088,21 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInboxUser:
         """
-        Durably admit one session input and schedule agent-loop execution unless resume
-        is false.
+        Send a user message and start the agent unless resume is false. Returns once the
+        message is queued, not when the agent finishes: wait with POST
+        /api/experimental/session/:sessionID/wait or the session.execution.* events,
+        then read the reply with GET /api/session/:sessionID/message.
 
         Args:
+          id: Sending the same ID again returns the original item instead of adding a second
+              one, so retries are safe. Reusing it in another session or for another kind of
+              item fails with 409.
+
+          metadata: Stored on the message. The model doesn't see it.
+
+          resume: false adds the message to the inbox without starting the agent; it is delivered
+              the next time the session runs.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1200,7 +1323,7 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Switch the agent used by subsequent provider turns.
+        Change the agent the session uses from its next model call on.
 
         Args:
           extra_headers: Send extra headers
@@ -1236,7 +1359,7 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Switch the model used by subsequent provider turns.
+        Change the model the session uses from its next model call on.
 
         Args:
           extra_headers: Send extra headers
@@ -1277,10 +1400,22 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInboxSynthetic:
         """
-        Durably admit synthetic session input and schedule execution unless resume is
-        false.
+        Add a message the model reads as user input but the user didn't type, such as a
+        notification. Starts the agent unless resume is false or the session has a
+        staged revert.
 
         Args:
+          id: Sending the same ID again returns the original item instead of adding a second
+              one, so retries are safe. Reusing it in another session or for another kind of
+              item fails with 409.
+
+          description: Short label shown in the transcript instead of the full text.
+
+          metadata: Stored on the message. The model doesn't see it.
+
+          resume: false adds the message to the inbox without starting the agent; it is delivered
+              the next time the session runs.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1362,7 +1497,8 @@ class SessionResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Wait for a session agent loop to become idle.
+        Wait until the session's agent stops running in this server process. Returns at
+        once when idle. Experimental: may change without compatibility guarantees.
 
         Args:
           extra_headers: Send extra headers
@@ -1448,6 +1584,22 @@ class AsyncSessionResource(AsyncAPIResource):
         session at its parent's location.
 
         Args:
+          id: If a session with this ID already exists, it is returned unchanged, so retries
+              are safe.
+
+          location: Defaults to the server's working directory. Ignored when parentID is set.
+
+          metadata: Opaque to OpenCode. Child sessions inherit the parent's metadata unless you pass
+              your own.
+
+          parent_id: Creates a child session at the parent's location. Each time the child finishes
+              running, it sends its last reply to the parent as a `<background-result
+              kind="subagent">` message and wakes the parent, unless the parent has a staged
+              revert.
+
+          permissions: Applied on top of the agent's rules. Child sessions inherit the parent's rules
+              unless you pass your own.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1605,8 +1757,8 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionActiveResponse:
         """
-        Retrieve foreground Session drains currently owned by this OpenCode process.
-        Sessions absent from the result are inactive.
+        List the sessions whose agent is running right now in this server process.
+        Sessions missing from the result are idle.
         """
         return await self._get(
             "/api/session/active",
@@ -1673,9 +1825,12 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Execute a slash command callback immediately.
+        Run a named command in the session. Most commands send a prompt, so like
+        session.prompt this returns before the agent finishes.
 
         Args:
+          text: The command's arguments.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -1720,8 +1875,8 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInboxCompaction:
         """
-        Durably admit a session compaction request. Steers by default: it runs at the
-        next step boundary instead of waiting behind queued prompts.
+        Queue a summary of the session's history. Steers by default: it runs before the
+        next model call, ahead of queued messages.
 
         Args:
           extra_headers: Send extra headers
@@ -1789,6 +1944,97 @@ class AsyncSessionResource(AsyncAPIResource):
                 post_parser=DataWrapper[SessionContextResponse]._unwrapper,
             ),
             cast_to=cast(Type[SessionContextResponse], DataWrapper[SessionContextResponse]),
+        )
+
+    async def context_raw(
+        self,
+        session_id: SessionID,
+        *,
+        include_prompt: Optional[bool] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SessionContextUsageRawInfo:
+        """
+        Experimental: may change without compatibility guarantees. Return a lightweight
+        wire-ordered index of system prompt slices, tool definitions, and active epoch
+        messages.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not session_id:
+            raise ValueError(f"Expected a non-empty value for `session_id` but received {session_id!r}")
+        return await self._get(
+            path_template("/api/experimental/session/{session_id}/context/raw", session_id=session_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {"include_prompt": include_prompt}, session_context_raw_params.SessionContextRawParams
+                ),
+                post_parser=DataWrapper[SessionContextUsageRawInfo]._unwrapper,
+            ),
+            cast_to=cast(Type[SessionContextUsageRawInfo], DataWrapper[SessionContextUsageRawInfo]),
+        )
+
+    async def context_usage(
+        self,
+        session_id: SessionID,
+        *,
+        include_text: Optional[bool] | Omit = omit,
+        top_items: Optional[int] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> SessionContextUsageInfo:
+        """
+        Experimental: may change without compatibility guarantees. Compute per-step
+        provider-delta context occupancy and bucket breakdown for a session's active
+        epoch.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        if not session_id:
+            raise ValueError(f"Expected a non-empty value for `session_id` but received {session_id!r}")
+        return await self._get(
+            path_template("/api/experimental/session/{session_id}/context/usage", session_id=session_id),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "include_text": include_text,
+                        "top_items": top_items,
+                    },
+                    session_context_usage_params.SessionContextUsageParams,
+                ),
+                post_parser=DataWrapper[SessionContextUsageInfo]._unwrapper,
+            ),
+            cast_to=cast(Type[SessionContextUsageInfo], DataWrapper[SessionContextUsageInfo]),
         )
 
     async def diff(
@@ -1943,8 +2189,8 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInfo:
         """
-        Create a child session by copying projected history before a message. Omit
-        before to copy the full history.
+        Create a child session with this session's history before a message. Omit before
+        to copy the full history.
 
         Args:
           extra_headers: Send extra headers
@@ -1984,7 +2230,7 @@ class AsyncSessionResource(AsyncAPIResource):
     ) -> SessionGenerateResponse:
         """
         Generate transient text from the current session context without mutating
-        session history.
+        session history. Its tokens and cost count toward the session's totals.
 
         Args:
           extra_headers: Send extra headers
@@ -2107,11 +2353,9 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInterruptResponse:
         """
-        Interrupt active execution owned by this OpenCode process. Returns
-        interrupted=true when an active execution was interrupted and false for the idle
-        no-op. When resume=true, execution resumes pending steering input and
-        next-in-line control items (manual compaction, moves) while queued prompts
-        remain parked.
+        Stop the session's agent if it is running in this server process;
+        interrupted=false means nothing was running. With resume=true it continues with
+        pending steer items, compaction and moves, while queued messages keep waiting.
 
         Args:
           extra_headers: Send extra headers
@@ -2246,10 +2490,21 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInboxUser:
         """
-        Durably admit one session input and schedule agent-loop execution unless resume
-        is false.
+        Send a user message and start the agent unless resume is false. Returns once the
+        message is queued, not when the agent finishes: wait with POST
+        /api/experimental/session/:sessionID/wait or the session.execution.* events,
+        then read the reply with GET /api/session/:sessionID/message.
 
         Args:
+          id: Sending the same ID again returns the original item instead of adding a second
+              one, so retries are safe. Reusing it in another session or for another kind of
+              item fails with 409.
+
+          metadata: Stored on the message. The model doesn't see it.
+
+          resume: false adds the message to the inbox without starting the agent; it is delivered
+              the next time the session runs.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -2470,7 +2725,7 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Switch the agent used by subsequent provider turns.
+        Change the agent the session uses from its next model call on.
 
         Args:
           extra_headers: Send extra headers
@@ -2506,7 +2761,7 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Switch the model used by subsequent provider turns.
+        Change the model the session uses from its next model call on.
 
         Args:
           extra_headers: Send extra headers
@@ -2547,10 +2802,22 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionInboxSynthetic:
         """
-        Durably admit synthetic session input and schedule execution unless resume is
-        false.
+        Add a message the model reads as user input but the user didn't type, such as a
+        notification. Starts the agent unless resume is false or the session has a
+        staged revert.
 
         Args:
+          id: Sending the same ID again returns the original item instead of adding a second
+              one, so retries are safe. Reusing it in another session or for another kind of
+              item fails with 409.
+
+          description: Short label shown in the transcript instead of the full text.
+
+          metadata: Stored on the message. The model doesn't see it.
+
+          resume: false adds the message to the inbox without starting the agent; it is delivered
+              the next time the session runs.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -2632,7 +2899,8 @@ class AsyncSessionResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Wait for a session agent loop to become idle.
+        Wait until the session's agent stops running in this server process. Returns at
+        once when idle. Experimental: may change without compatibility guarantees.
 
         Args:
           extra_headers: Send extra headers
@@ -2682,6 +2950,12 @@ class SessionResourceWithRawResponse:
         )
         self.context = to_raw_response_wrapper(
             session.context,
+        )
+        self.context_raw = to_raw_response_wrapper(
+            session.context_raw,
+        )
+        self.context_usage = to_raw_response_wrapper(
+            session.context_usage,
         )
         self.diff = to_raw_response_wrapper(
             session.diff,
@@ -2793,6 +3067,12 @@ class AsyncSessionResourceWithRawResponse:
         self.context = async_to_raw_response_wrapper(
             session.context,
         )
+        self.context_raw = async_to_raw_response_wrapper(
+            session.context_raw,
+        )
+        self.context_usage = async_to_raw_response_wrapper(
+            session.context_usage,
+        )
         self.diff = async_to_raw_response_wrapper(
             session.diff,
         )
@@ -2903,6 +3183,12 @@ class SessionResourceWithStreamingResponse:
         self.context = to_streamed_response_wrapper(
             session.context,
         )
+        self.context_raw = to_streamed_response_wrapper(
+            session.context_raw,
+        )
+        self.context_usage = to_streamed_response_wrapper(
+            session.context_usage,
+        )
         self.diff = to_streamed_response_wrapper(
             session.diff,
         )
@@ -3012,6 +3298,12 @@ class AsyncSessionResourceWithStreamingResponse:
         )
         self.context = async_to_streamed_response_wrapper(
             session.context,
+        )
+        self.context_raw = async_to_streamed_response_wrapper(
+            session.context_raw,
+        )
+        self.context_usage = async_to_streamed_response_wrapper(
+            session.context_usage,
         )
         self.diff = async_to_streamed_response_wrapper(
             session.diff,

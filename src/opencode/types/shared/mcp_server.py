@@ -25,6 +25,8 @@ class McpServer(BaseModel):
 
     integration_id: Optional[IntegrationID] = FieldInfo(alias="integrationID", default=None)
 
+    title: Optional[str] = None
+
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
         # value to this field, so for compatibility we avoid doing it at runtime.

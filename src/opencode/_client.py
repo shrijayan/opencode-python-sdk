@@ -42,6 +42,7 @@ if TYPE_CHECKING:
         rpc,
         vcs,
         file,
+        flag,
         form,
         agent,
         debug,
@@ -49,6 +50,7 @@ if TYPE_CHECKING:
         model,
         shell,
         skill,
+        usage,
         voice,
         config,
         plugin,
@@ -71,12 +73,14 @@ if TYPE_CHECKING:
     )
     from .resources.rpc import RpcResource, AsyncRpcResource
     from .resources.file import FileResource, AsyncFileResource
+    from .resources.flag import FlagResource, AsyncFlagResource
     from .resources.form import FormResource, AsyncFormResource
     from .resources.agent import AgentResource, AsyncAgentResource
     from .resources.event import EventResource, AsyncEventResource
     from .resources.model import ModelResource, AsyncModelResource
     from .resources.shell import ShellResource, AsyncShellResource
     from .resources.skill import SkillResource, AsyncSkillResource
+    from .resources.usage import UsageResource, AsyncUsageResource
     from .resources.voice import VoiceResource, AsyncVoiceResource
     from .resources.config import ConfigResource, AsyncConfigResource
     from .resources.plugin import PluginResource, AsyncPluginResource
@@ -87,7 +91,6 @@ if TYPE_CHECKING:
     from .resources.project import ProjectResource, AsyncProjectResource
     from .resources.pty.pty import PtyResource, AsyncPtyResource
     from .resources.vcs.vcs import VcsResource, AsyncVcsResource
-    from .resources.generate import GenerateResource, AsyncGenerateResource
     from .resources.location import LocationResource, AsyncLocationResource
     from .resources.provider import ProviderResource, AsyncProviderResource
     from .resources.worktree import WorktreeResource, AsyncWorktreeResource
@@ -96,6 +99,7 @@ if TYPE_CHECKING:
     from .resources.credential import CredentialResource, AsyncCredentialResource
     from .resources.debug.debug import DebugResource, AsyncDebugResource
     from .resources.session.session import SessionResource, AsyncSessionResource
+    from .resources.generate.generate import GenerateResource, AsyncGenerateResource
     from .resources.migration.migration import MigrationResource, AsyncMigrationResource
     from .resources.permission.permission import PermissionResource, AsyncPermissionResource
     from .resources.integration.integration import IntegrationResource, AsyncIntegrationResource
@@ -364,6 +368,18 @@ class Opencode(SyncAPIClient):
         from .resources.worktree import WorktreeResource
 
         return WorktreeResource(self)
+
+    @cached_property
+    def flag(self) -> FlagResource:
+        from .resources.flag import FlagResource
+
+        return FlagResource(self)
+
+    @cached_property
+    def usage(self) -> UsageResource:
+        from .resources.usage import UsageResource
+
+        return UsageResource(self)
 
     @cached_property
     def with_raw_response(self) -> OpencodeWithRawResponse:
@@ -736,6 +752,18 @@ class AsyncOpencode(AsyncAPIClient):
         return AsyncWorktreeResource(self)
 
     @cached_property
+    def flag(self) -> AsyncFlagResource:
+        from .resources.flag import AsyncFlagResource
+
+        return AsyncFlagResource(self)
+
+    @cached_property
+    def usage(self) -> AsyncUsageResource:
+        from .resources.usage import AsyncUsageResource
+
+        return AsyncUsageResource(self)
+
+    @cached_property
     def with_raw_response(self) -> AsyncOpencodeWithRawResponse:
         return AsyncOpencodeWithRawResponse(self)
 
@@ -1045,6 +1073,18 @@ class OpencodeWithRawResponse:
 
         return WorktreeResourceWithRawResponse(self._client.worktree)
 
+    @cached_property
+    def flag(self) -> flag.FlagResourceWithRawResponse:
+        from .resources.flag import FlagResourceWithRawResponse
+
+        return FlagResourceWithRawResponse(self._client.flag)
+
+    @cached_property
+    def usage(self) -> usage.UsageResourceWithRawResponse:
+        from .resources.usage import UsageResourceWithRawResponse
+
+        return UsageResourceWithRawResponse(self._client.usage)
+
 
 class AsyncOpencodeWithRawResponse:
     _client: AsyncOpencode
@@ -1237,6 +1277,18 @@ class AsyncOpencodeWithRawResponse:
         from .resources.worktree import AsyncWorktreeResourceWithRawResponse
 
         return AsyncWorktreeResourceWithRawResponse(self._client.worktree)
+
+    @cached_property
+    def flag(self) -> flag.AsyncFlagResourceWithRawResponse:
+        from .resources.flag import AsyncFlagResourceWithRawResponse
+
+        return AsyncFlagResourceWithRawResponse(self._client.flag)
+
+    @cached_property
+    def usage(self) -> usage.AsyncUsageResourceWithRawResponse:
+        from .resources.usage import AsyncUsageResourceWithRawResponse
+
+        return AsyncUsageResourceWithRawResponse(self._client.usage)
 
 
 class OpencodeWithStreamedResponse:
@@ -1431,6 +1483,18 @@ class OpencodeWithStreamedResponse:
 
         return WorktreeResourceWithStreamingResponse(self._client.worktree)
 
+    @cached_property
+    def flag(self) -> flag.FlagResourceWithStreamingResponse:
+        from .resources.flag import FlagResourceWithStreamingResponse
+
+        return FlagResourceWithStreamingResponse(self._client.flag)
+
+    @cached_property
+    def usage(self) -> usage.UsageResourceWithStreamingResponse:
+        from .resources.usage import UsageResourceWithStreamingResponse
+
+        return UsageResourceWithStreamingResponse(self._client.usage)
+
 
 class AsyncOpencodeWithStreamedResponse:
     _client: AsyncOpencode
@@ -1623,6 +1687,18 @@ class AsyncOpencodeWithStreamedResponse:
         from .resources.worktree import AsyncWorktreeResourceWithStreamingResponse
 
         return AsyncWorktreeResourceWithStreamingResponse(self._client.worktree)
+
+    @cached_property
+    def flag(self) -> flag.AsyncFlagResourceWithStreamingResponse:
+        from .resources.flag import AsyncFlagResourceWithStreamingResponse
+
+        return AsyncFlagResourceWithStreamingResponse(self._client.flag)
+
+    @cached_property
+    def usage(self) -> usage.AsyncUsageResourceWithStreamingResponse:
+        from .resources.usage import AsyncUsageResourceWithStreamingResponse
+
+        return AsyncUsageResourceWithStreamingResponse(self._client.usage)
 
 
 Client = Opencode

@@ -24,6 +24,7 @@ class ShellCreateParams(TypedDict, total=False):
 
 class LocationTyped(TypedDict, total=False):
     directory: Optional[str]
+    """Absolute path of the directory."""
 
 
 Location: TypeAlias = Union[LocationTyped, Dict[str, object]]

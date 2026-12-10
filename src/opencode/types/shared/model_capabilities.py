@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .tool_freeform_format import ToolFreeformFormat
 
 __all__ = ["ModelCapabilities"]
 
@@ -15,6 +16,8 @@ class ModelCapabilities(BaseModel):
     output: List[str]
 
     tools: bool
+
+    freeform: Optional[List[ToolFreeformFormat]] = None
 
     temperature: Optional[bool] = None
 

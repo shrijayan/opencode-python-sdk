@@ -13,7 +13,7 @@ from .snapshot_id import SnapshotID
 from .relative_path import RelativePath
 from .token_usage_info import TokenUsageInfo
 from .session_message_id import SessionMessageID
-from .session_message_native3 import SessionMessageNative3
+from .session_message_native import SessionMessageNative
 from .session_structured_error import SessionStructuredError
 from .session_message_assistant_text import SessionMessageAssistantText
 from .session_message_assistant_tool import SessionMessageAssistantTool
@@ -29,6 +29,8 @@ class Time(BaseModel):
     created: float
 
     completed: Optional[float] = None
+
+    first_token: Optional[float] = FieldInfo(alias="firstToken", default=None)
 
     streamed: Optional[float] = None
 
@@ -86,7 +88,7 @@ class SessionMessageAssistant(BaseModel):
 
     metadata: Optional[Dict[str, object]] = None
 
-    native: Optional[SessionMessageNative3] = None
+    native: Optional[SessionMessageNative] = None
 
     raw_finish: Optional[str] = FieldInfo(alias="rawFinish", default=None)
 

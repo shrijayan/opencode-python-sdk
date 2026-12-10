@@ -6,10 +6,12 @@ from typing_extensions import TypeAlias
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .model_type import ModelType
 from .config_model_cost import ConfigModelCost
 from .model_compatibility import ModelCompatibility
 from .config_model_settings import ConfigModelSettings
 from .config_model_capabilities import ConfigModelCapabilities
+from .config_model_variant_settings import ConfigModelVariantSettings
 
 __all__ = ["ConfigModel", "Cost", "Limit", "Variant"]
 
@@ -43,7 +45,7 @@ class Variant(BaseModel):
 
     headers: Optional[Dict[str, str]] = None
 
-    settings: Optional[ConfigModelSettings] = None
+    settings: Optional[ConfigModelVariantSettings] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
@@ -85,6 +87,8 @@ class ConfigModel(BaseModel):
     """Release date as YYYY-MM-DD or YYYY-MM"""
 
     settings: Optional[ConfigModelSettings] = None
+
+    type: Optional[ModelType] = None
 
     variants: Optional[List[Variant]] = None
 

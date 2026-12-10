@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Ferrule. See CONTRIBUTING.md for details.
 
-from typing import TYPE_CHECKING, Dict
+from typing import TYPE_CHECKING, Dict, Optional
 from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
@@ -20,6 +20,8 @@ class FileDiffInfo(BaseModel):
     patch: str
 
     status: Literal["added", "deleted", "modified"]
+
+    more: Optional[Literal[True]] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

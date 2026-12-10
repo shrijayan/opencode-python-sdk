@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Dict, Optional
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .model_media_input import ModelMediaInput
 from .model_cache_format import ModelCacheFormat
 from .model_reasoning_field import ModelReasoningField
 from .model_max_tokens_field import ModelMaxTokensField
@@ -17,6 +18,8 @@ class ProviderCompatibility(BaseModel):
 
     max_tokens_field: Optional[ModelMaxTokensField] = FieldInfo(alias="maxTokensField", default=None)
 
+    media_input: Optional[ModelMediaInput] = FieldInfo(alias="mediaInput", default=None)
+
     reasoning_field: Optional[ModelReasoningField] = FieldInfo(alias="reasoningField", default=None)
 
     require_assistant_after_tool: Optional[bool] = FieldInfo(alias="requireAssistantAfterTool", default=None)
@@ -24,6 +27,8 @@ class ProviderCompatibility(BaseModel):
     require_finish_reason: Optional[bool] = FieldInfo(alias="requireFinishReason", default=None)
 
     require_reasoning: Optional[bool] = FieldInfo(alias="requireReasoning", default=None)
+
+    require_signature: Optional[bool] = FieldInfo(alias="requireSignature", default=None)
 
     stream_usage: Optional[bool] = FieldInfo(alias="streamUsage", default=None)
 

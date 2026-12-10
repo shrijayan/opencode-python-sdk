@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any, Union, Optional, cast
+from typing_extensions import Literal
 
 import httpx
 
-from .._types import Body, Query, Headers, NotGiven, not_given
+from ..types import event_subscribe_params
+from .._types import Body, Omit, Query, Headers, NotGiven, SequenceNotStr, omit, not_given
+from .._utils import maybe_transform, async_maybe_transform
 from .._compat import cached_property
 from .._resource import SyncAPIResource, AsyncAPIResource
 from .._response import (
@@ -45,6 +48,118 @@ class EventResource(SyncAPIResource):
     def subscribe(
         self,
         *,
+        types: Optional[
+            SequenceNotStr[
+                Union[
+                    Literal[
+                        "location.shutdown",
+                        "models-dev.refreshed",
+                        "credential.updated",
+                        "credential.switched",
+                        "integration.updated",
+                        "provider.updated",
+                        "model.updated",
+                        "agent.updated",
+                        "session.created",
+                        "session.agent.selected",
+                        "session.model.selected",
+                        "session.moved",
+                        "session.renamed",
+                        "session.metadata.updated",
+                        "session.permissions",
+                        "session.viewed",
+                        "session.archived",
+                        "session.unarchived",
+                        "session.usage.updated",
+                        "session.deleted",
+                        "session.forked",
+                        "session.inbox.delivered",
+                        "session.inbox.enqueued",
+                        "session.inbox.cancelled",
+                        "session.inbox.delivery.changed",
+                        "session.execution.started",
+                        "session.execution.succeeded",
+                        "session.execution.failed",
+                        "session.execution.interrupted",
+                        "session.instructions.updated",
+                        "session.synthetic",
+                        "session.skill.activated",
+                        "session.shell.started",
+                        "session.shell.ended",
+                        "session.step.started",
+                        "session.step.first-token",
+                        "session.step.streamed",
+                        "session.step.ended",
+                        "session.step.failed",
+                        "session.text.started",
+                        "session.text.delta",
+                        "session.text.ended",
+                        "session.reasoning.started",
+                        "session.reasoning.delta",
+                        "session.reasoning.ended",
+                        "session.tool.input.started",
+                        "session.tool.input.delta",
+                        "session.tool.input.ended",
+                        "session.tool.called",
+                        "session.tool.durable",
+                        "session.tool.progress",
+                        "session.tool.success",
+                        "session.tool.failed",
+                        "session.retry.scheduled",
+                        "session.compaction.started",
+                        "session.compaction.delta",
+                        "session.compaction.ended",
+                        "session.compaction.failed",
+                        "session.revert.staged",
+                        "session.revert.cleared",
+                        "session.revert.committed",
+                        "filesystem.changed",
+                        "reference.updated",
+                        "permission.asked",
+                        "permission.replied",
+                        "plugin.updated",
+                        "project.updated",
+                        "worktree.updated",
+                        "worktree.resolved",
+                        "command.updated",
+                        "config.updated",
+                        "skill.updated",
+                        "pty.created",
+                        "pty.updated",
+                        "pty.exited",
+                        "pty.deleted",
+                        "persistent-pty.added",
+                        "persistent-pty.removed",
+                        "persistent-pty.updated",
+                        "shell.created",
+                        "shell.exited",
+                        "shell.deleted",
+                        "experimental.job.updated",
+                        "form.created",
+                        "form.replied",
+                        "form.cancelled",
+                        "websearch.updated",
+                        "experimental.push.updated",
+                        "artifact.updated",
+                        "env_secret.updated",
+                        "session.status",
+                        "session.idle",
+                        "tui.prompt.append",
+                        "tui.command.execute",
+                        "tui.toast.show",
+                        "tui.session.select",
+                        "installation.updated",
+                        "installation.update-available",
+                        "vcs.branch.updated",
+                        "mcp.status.changed",
+                        "mcp.resources.changed",
+                        "experimental.mcp.event",
+                    ],
+                    str,
+                ]
+            ]
+        ]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -56,11 +171,27 @@ class EventResource(SyncAPIResource):
         Subscribe to native events and plugin RPC events across all server locations.
         Volatile by contract: a slow consumer overflows and fails the stream, and events
         during disconnection are missed.
+
+        Args:
+          types: Only send events of these types, plus the initial server.connected event. When
+              omitted, all events are sent.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
         """
         return self._get(
             "/api/event",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"types": types}, event_subscribe_params.EventSubscribeParams),
             ),
             cast_to=cast(Any, Event),  # Union types cannot be passed in as arguments in the type system
             stream=True,
@@ -91,6 +222,118 @@ class AsyncEventResource(AsyncAPIResource):
     async def subscribe(
         self,
         *,
+        types: Optional[
+            SequenceNotStr[
+                Union[
+                    Literal[
+                        "location.shutdown",
+                        "models-dev.refreshed",
+                        "credential.updated",
+                        "credential.switched",
+                        "integration.updated",
+                        "provider.updated",
+                        "model.updated",
+                        "agent.updated",
+                        "session.created",
+                        "session.agent.selected",
+                        "session.model.selected",
+                        "session.moved",
+                        "session.renamed",
+                        "session.metadata.updated",
+                        "session.permissions",
+                        "session.viewed",
+                        "session.archived",
+                        "session.unarchived",
+                        "session.usage.updated",
+                        "session.deleted",
+                        "session.forked",
+                        "session.inbox.delivered",
+                        "session.inbox.enqueued",
+                        "session.inbox.cancelled",
+                        "session.inbox.delivery.changed",
+                        "session.execution.started",
+                        "session.execution.succeeded",
+                        "session.execution.failed",
+                        "session.execution.interrupted",
+                        "session.instructions.updated",
+                        "session.synthetic",
+                        "session.skill.activated",
+                        "session.shell.started",
+                        "session.shell.ended",
+                        "session.step.started",
+                        "session.step.first-token",
+                        "session.step.streamed",
+                        "session.step.ended",
+                        "session.step.failed",
+                        "session.text.started",
+                        "session.text.delta",
+                        "session.text.ended",
+                        "session.reasoning.started",
+                        "session.reasoning.delta",
+                        "session.reasoning.ended",
+                        "session.tool.input.started",
+                        "session.tool.input.delta",
+                        "session.tool.input.ended",
+                        "session.tool.called",
+                        "session.tool.durable",
+                        "session.tool.progress",
+                        "session.tool.success",
+                        "session.tool.failed",
+                        "session.retry.scheduled",
+                        "session.compaction.started",
+                        "session.compaction.delta",
+                        "session.compaction.ended",
+                        "session.compaction.failed",
+                        "session.revert.staged",
+                        "session.revert.cleared",
+                        "session.revert.committed",
+                        "filesystem.changed",
+                        "reference.updated",
+                        "permission.asked",
+                        "permission.replied",
+                        "plugin.updated",
+                        "project.updated",
+                        "worktree.updated",
+                        "worktree.resolved",
+                        "command.updated",
+                        "config.updated",
+                        "skill.updated",
+                        "pty.created",
+                        "pty.updated",
+                        "pty.exited",
+                        "pty.deleted",
+                        "persistent-pty.added",
+                        "persistent-pty.removed",
+                        "persistent-pty.updated",
+                        "shell.created",
+                        "shell.exited",
+                        "shell.deleted",
+                        "experimental.job.updated",
+                        "form.created",
+                        "form.replied",
+                        "form.cancelled",
+                        "websearch.updated",
+                        "experimental.push.updated",
+                        "artifact.updated",
+                        "env_secret.updated",
+                        "session.status",
+                        "session.idle",
+                        "tui.prompt.append",
+                        "tui.command.execute",
+                        "tui.toast.show",
+                        "tui.session.select",
+                        "installation.updated",
+                        "installation.update-available",
+                        "vcs.branch.updated",
+                        "mcp.status.changed",
+                        "mcp.resources.changed",
+                        "experimental.mcp.event",
+                    ],
+                    str,
+                ]
+            ]
+        ]
+        | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -102,11 +345,27 @@ class AsyncEventResource(AsyncAPIResource):
         Subscribe to native events and plugin RPC events across all server locations.
         Volatile by contract: a slow consumer overflows and fails the stream, and events
         during disconnection are missed.
+
+        Args:
+          types: Only send events of these types, plus the initial server.connected event. When
+              omitted, all events are sent.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
         """
         return await self._get(
             "/api/event",
             options=make_request_options(
-                extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"types": types}, event_subscribe_params.EventSubscribeParams),
             ),
             cast_to=cast(Any, Event),  # Union types cannot be passed in as arguments in the type system
             stream=True,

@@ -24,6 +24,8 @@ class ConfigProvider(BaseModel):
 
     headers: Optional[Dict[str, str]] = None
 
+    identity: Optional[str] = None
+
     models: Optional[Dict[str, ConfigModel]] = None
 
     name: Optional[str] = None

@@ -9,7 +9,7 @@ import pytest
 
 from opencode import Opencode, AsyncOpencode
 from tests.utils import assert_matches_type
-from opencode.types import PluginListResponse, PluginCheckResponse
+from opencode.types import PluginGuiResponse, PluginListResponse, PluginCheckResponse
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -127,6 +127,47 @@ class TestPlugin:
 
         assert cast(Any, response.is_closed) is True
 
+    @parametrize
+    def test_method_gui(self, client: Opencode) -> None:
+        plugin = client.plugin.gui(
+            id="id",
+        )
+        assert_matches_type(PluginGuiResponse, plugin, path=["response"])
+
+    @parametrize
+    def test_method_gui_with_all_params(self, client: Opencode) -> None:
+        plugin = client.plugin.gui(
+            id="id",
+            location={
+                "directory": "string",
+            },
+        )
+        assert_matches_type(PluginGuiResponse, plugin, path=["response"])
+
+    @parametrize
+    def test_raw_response_gui(self, client: Opencode) -> None:
+        response = client.plugin.with_raw_response.gui(
+            id="id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        plugin = response.parse()
+        assert_matches_type(PluginGuiResponse, plugin, path=["response"])
+
+    @parametrize
+    def test_streaming_response_gui(self, client: Opencode) -> None:
+        with client.plugin.with_streaming_response.gui(
+            id="id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            plugin = response.parse()
+            assert_matches_type(PluginGuiResponse, plugin, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
 
 class TestAsyncPlugin:
     parametrize = pytest.mark.parametrize(
@@ -240,5 +281,46 @@ class TestAsyncPlugin:
 
             plugin = await response.parse()
             assert_matches_type(PluginCheckResponse, plugin, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_gui(self, async_client: AsyncOpencode) -> None:
+        plugin = await async_client.plugin.gui(
+            id="id",
+        )
+        assert_matches_type(PluginGuiResponse, plugin, path=["response"])
+
+    @parametrize
+    async def test_method_gui_with_all_params(self, async_client: AsyncOpencode) -> None:
+        plugin = await async_client.plugin.gui(
+            id="id",
+            location={
+                "directory": "string",
+            },
+        )
+        assert_matches_type(PluginGuiResponse, plugin, path=["response"])
+
+    @parametrize
+    async def test_raw_response_gui(self, async_client: AsyncOpencode) -> None:
+        response = await async_client.plugin.with_raw_response.gui(
+            id="id",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        plugin = await response.parse()
+        assert_matches_type(PluginGuiResponse, plugin, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_gui(self, async_client: AsyncOpencode) -> None:
+        async with async_client.plugin.with_streaming_response.gui(
+            id="id",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            plugin = await response.parse()
+            assert_matches_type(PluginGuiResponse, plugin, path=["response"])
 
         assert cast(Any, response.is_closed) is True

@@ -6,7 +6,7 @@ from typing import Optional
 
 import httpx
 
-from ..types import plugin_list_params, plugin_check_params, plugin_update_params
+from ..types import plugin_gui_params, plugin_list_params, plugin_check_params, plugin_update_params
 from .._types import Body, Omit, Query, Headers, NoneType, NotGiven, SequenceNotStr, omit, not_given
 from .._utils import maybe_transform, async_maybe_transform
 from .._compat import cached_property
@@ -18,8 +18,10 @@ from .._response import (
     async_to_streamed_response_wrapper,
 )
 from .._base_client import make_request_options
+from ..types.plugin_gui_response import PluginGuiResponse
 from ..types.plugin_list_response import PluginListResponse
 from ..types.plugin_check_response import PluginCheckResponse
+from ..types.shared_params.plugin_id import PluginID
 
 __all__ = ["PluginResource", "AsyncPluginResource"]
 
@@ -155,6 +157,51 @@ class PluginResource(SyncAPIResource):
             cast_to=PluginCheckResponse,
         )
 
+    def gui(
+        self,
+        *,
+        id: PluginID,
+        location: Optional[plugin_gui_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PluginGuiResponse:
+        """
+        Read an active plugin's prebuilt CommonJS `./gui-experimental` bundle. Desktop
+        app windows run its default export; the desktop app's main process runs its
+        `main` export. Fails with not found when no active plugin has the id or the
+        plugin exports no `./gui-experimental`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/api/plugin/gui",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "id": id,
+                        "location": location,
+                    },
+                    plugin_gui_params.PluginGuiParams,
+                ),
+            ),
+            cast_to=PluginGuiResponse,
+        )
+
 
 class AsyncPluginResource(AsyncAPIResource):
     @cached_property
@@ -287,6 +334,51 @@ class AsyncPluginResource(AsyncAPIResource):
             cast_to=PluginCheckResponse,
         )
 
+    async def gui(
+        self,
+        *,
+        id: PluginID,
+        location: Optional[plugin_gui_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> PluginGuiResponse:
+        """
+        Read an active plugin's prebuilt CommonJS `./gui-experimental` bundle. Desktop
+        app windows run its default export; the desktop app's main process runs its
+        `main` export. Fails with not found when no active plugin has the id or the
+        plugin exports no `./gui-experimental`.
+
+        Args:
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/api/plugin/gui",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "id": id,
+                        "location": location,
+                    },
+                    plugin_gui_params.PluginGuiParams,
+                ),
+            ),
+            cast_to=PluginGuiResponse,
+        )
+
 
 class PluginResourceWithRawResponse:
     def __init__(self, plugin: PluginResource) -> None:
@@ -300,6 +392,9 @@ class PluginResourceWithRawResponse:
         )
         self.check = to_raw_response_wrapper(
             plugin.check,
+        )
+        self.gui = to_raw_response_wrapper(
+            plugin.gui,
         )
 
 
@@ -316,6 +411,9 @@ class AsyncPluginResourceWithRawResponse:
         self.check = async_to_raw_response_wrapper(
             plugin.check,
         )
+        self.gui = async_to_raw_response_wrapper(
+            plugin.gui,
+        )
 
 
 class PluginResourceWithStreamingResponse:
@@ -331,6 +429,9 @@ class PluginResourceWithStreamingResponse:
         self.check = to_streamed_response_wrapper(
             plugin.check,
         )
+        self.gui = to_streamed_response_wrapper(
+            plugin.gui,
+        )
 
 
 class AsyncPluginResourceWithStreamingResponse:
@@ -345,4 +446,7 @@ class AsyncPluginResourceWithStreamingResponse:
         )
         self.check = async_to_streamed_response_wrapper(
             plugin.check,
+        )
+        self.gui = async_to_streamed_response_wrapper(
+            plugin.gui,
         )

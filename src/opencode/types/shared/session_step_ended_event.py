@@ -16,7 +16,7 @@ from .event_version import EventVersion
 from .relative_path import RelativePath
 from .token_usage_info import TokenUsageInfo
 from .session_message_id import SessionMessageID
-from .session_message_native5 import SessionMessageNative5
+from .session_message_native import SessionMessageNative
 
 __all__ = ["SessionStepEndedEvent", "Data", "Durable"]
 
@@ -34,7 +34,7 @@ class Data(BaseModel):
 
     files: Optional[List[RelativePath]] = None
 
-    native: Optional[SessionMessageNative5] = None
+    native: Optional[SessionMessageNative] = None
 
     raw_finish: Optional[str] = FieldInfo(alias="rawFinish", default=None)
 

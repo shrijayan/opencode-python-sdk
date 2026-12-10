@@ -6,7 +6,7 @@ from typing_extensions import Literal, TypeAlias
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
-from .session_message_native2 import SessionMessageNative2
+from .session_message_native import SessionMessageNative
 from .session_message_tool_state_error import SessionMessageToolStateError
 from .session_message_tool_state_running import SessionMessageToolStateRunning
 from .session_message_tool_state_completed import SessionMessageToolStateCompleted
@@ -55,7 +55,7 @@ class SessionMessageAssistantTool(BaseModel):
 
     executed: Optional[bool] = None
 
-    native: Optional[SessionMessageNative2] = None
+    native: Optional[SessionMessageNative] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

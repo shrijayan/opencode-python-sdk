@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Ferrule. See CONTRIBUTING.md for details.
 
-from typing import TYPE_CHECKING, Dict, Union
+from typing import TYPE_CHECKING, Dict, Union, Optional
 from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
@@ -39,6 +39,8 @@ class IntegrationAttempt(BaseModel):
     time: Time
 
     url: str
+
+    paste: Optional[Literal[True]] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

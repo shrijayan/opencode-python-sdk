@@ -17,6 +17,7 @@ class SessionCommandParams(TypedDict, total=False):
     name: Required[str]
 
     text: Required[str]
+    """The command's arguments."""
 
     agents: Iterable[PromptAgentAttachment]
 

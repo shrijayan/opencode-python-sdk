@@ -11,6 +11,8 @@ __all__ = ["PluginFeatures"]
 
 
 class PluginFeatures(BaseModel):
+    gui: Optional[Literal[True]] = None
+
     rpc: Optional[Literal[True]] = None
 
     server: Optional[Literal[True]] = None

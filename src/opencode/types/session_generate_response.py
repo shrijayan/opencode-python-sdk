@@ -5,12 +5,18 @@ from typing import TYPE_CHECKING, Dict
 from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
+from .shared.money_usd import MoneyUSD
+from .shared.token_usage_info import TokenUsageInfo
 
 __all__ = ["SessionGenerateResponse"]
 
 
 class SessionGenerateResponse(BaseModel):
+    cost: MoneyUSD
+
     text: str
+
+    tokens: TokenUsageInfo
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

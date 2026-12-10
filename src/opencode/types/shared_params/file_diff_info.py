@@ -21,3 +21,5 @@ class FileDiffInfo(  # type: ignore[call-arg]
     patch: Required[str]
 
     status: Required[Literal["added", "deleted", "modified"]]
+
+    more: Literal[True]

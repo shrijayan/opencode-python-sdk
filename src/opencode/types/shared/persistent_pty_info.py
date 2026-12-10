@@ -71,6 +71,8 @@ class PersistentPtyInfo(BaseModel):
 
     title: str
 
+    user_title: Optional[str] = FieldInfo(alias="userTitle", default=None)
+
     exit_code: Optional[int] = FieldInfo(alias="exitCode", default=None)
 
     if TYPE_CHECKING:
