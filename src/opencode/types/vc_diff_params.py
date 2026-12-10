@@ -6,6 +6,7 @@ from typing import Dict, Union, Optional
 from typing_extensions import Required, TypeAlias, TypedDict
 
 from .shared_params.vcs_mode import VcsMode
+from .shared_params.vcs_untracked import VcsUntracked
 
 __all__ = ["VcDiffParams", "Location"]
 
@@ -19,9 +20,12 @@ class VcDiffParams(TypedDict, total=False):
 
     location: Optional[Location]
 
+    untracked: Optional[VcsUntracked]
+
 
 class LocationTyped(TypedDict, total=False):
     directory: Optional[str]
+    """Absolute path of the directory."""
 
 
 Location: TypeAlias = Union[LocationTyped, Dict[str, object]]

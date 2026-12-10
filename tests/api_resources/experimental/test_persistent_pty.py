@@ -96,10 +96,6 @@ class TestPersistentPty:
     def test_method_update(self, client: Opencode) -> None:
         persistent_pty = client.experimental.persistent_pty.update(
             pty_id="ptyID",
-            size={
-                "cols": 0,
-                "rows": 0,
-            },
         )
         assert_matches_type(PersistentPtyInfo, persistent_pty, path=["response"])
 
@@ -107,11 +103,12 @@ class TestPersistentPty:
     def test_method_update_with_all_params(self, client: Opencode) -> None:
         persistent_pty = client.experimental.persistent_pty.update(
             pty_id="ptyID",
+            attachment_id="attachmentID",
             size={
                 "cols": 0,
                 "rows": 0,
             },
-            attachment_id="attachmentID",
+            title="title",
         )
         assert_matches_type(PersistentPtyInfo, persistent_pty, path=["response"])
 
@@ -119,10 +116,6 @@ class TestPersistentPty:
     def test_raw_response_update(self, client: Opencode) -> None:
         response = client.experimental.persistent_pty.with_raw_response.update(
             pty_id="ptyID",
-            size={
-                "cols": 0,
-                "rows": 0,
-            },
         )
 
         assert response.is_closed is True
@@ -134,10 +127,6 @@ class TestPersistentPty:
     def test_streaming_response_update(self, client: Opencode) -> None:
         with client.experimental.persistent_pty.with_streaming_response.update(
             pty_id="ptyID",
-            size={
-                "cols": 0,
-                "rows": 0,
-            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -152,10 +141,6 @@ class TestPersistentPty:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `pty_id` but received ''"):
             client.experimental.persistent_pty.with_raw_response.update(
                 pty_id="",
-                size={
-                    "cols": 0,
-                    "rows": 0,
-                },
             )
 
     @parametrize
@@ -533,10 +518,6 @@ class TestAsyncPersistentPty:
     async def test_method_update(self, async_client: AsyncOpencode) -> None:
         persistent_pty = await async_client.experimental.persistent_pty.update(
             pty_id="ptyID",
-            size={
-                "cols": 0,
-                "rows": 0,
-            },
         )
         assert_matches_type(PersistentPtyInfo, persistent_pty, path=["response"])
 
@@ -544,11 +525,12 @@ class TestAsyncPersistentPty:
     async def test_method_update_with_all_params(self, async_client: AsyncOpencode) -> None:
         persistent_pty = await async_client.experimental.persistent_pty.update(
             pty_id="ptyID",
+            attachment_id="attachmentID",
             size={
                 "cols": 0,
                 "rows": 0,
             },
-            attachment_id="attachmentID",
+            title="title",
         )
         assert_matches_type(PersistentPtyInfo, persistent_pty, path=["response"])
 
@@ -556,10 +538,6 @@ class TestAsyncPersistentPty:
     async def test_raw_response_update(self, async_client: AsyncOpencode) -> None:
         response = await async_client.experimental.persistent_pty.with_raw_response.update(
             pty_id="ptyID",
-            size={
-                "cols": 0,
-                "rows": 0,
-            },
         )
 
         assert response.is_closed is True
@@ -571,10 +549,6 @@ class TestAsyncPersistentPty:
     async def test_streaming_response_update(self, async_client: AsyncOpencode) -> None:
         async with async_client.experimental.persistent_pty.with_streaming_response.update(
             pty_id="ptyID",
-            size={
-                "cols": 0,
-                "rows": 0,
-            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -589,10 +563,6 @@ class TestAsyncPersistentPty:
         with pytest.raises(ValueError, match=r"Expected a non-empty value for `pty_id` but received ''"):
             await async_client.experimental.persistent_pty.with_raw_response.update(
                 pty_id="",
-                size={
-                    "cols": 0,
-                    "rows": 0,
-                },
             )
 
     @parametrize

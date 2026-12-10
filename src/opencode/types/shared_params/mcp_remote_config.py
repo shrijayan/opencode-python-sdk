@@ -40,15 +40,19 @@ class McpRemoteConfig(  # type: ignore[call-arg]
 
     headers: Dict[str, str]
 
+    identity: str
+
     oauth: Oauth
+
+    pool: bool
 
     protocol: McpProtocol
     """MCP protocol negotiation.
 
-    "legacy" (default) opens with the initialize handshake and speaks protocol
-    revisions up to 2025-11-25. "auto" probes for the 2026-07-28 revision and falls
-    back to legacy when the server does not support it. "2026-07-28" requires that
-    revision and fails otherwise.
+    "auto" (default) probes for the 2026-07-28 revision and falls back to legacy
+    when the server does not support it. "legacy" opens with the initialize
+    handshake and speaks protocol revisions up to 2025-11-25. "2026-07-28" requires
+    that revision and fails otherwise.
     """
 
     timeout: Timeout

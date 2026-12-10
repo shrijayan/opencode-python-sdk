@@ -29,6 +29,7 @@ from .project_updated_event import ProjectUpdatedEvent
 from .session_created_event import SessionCreatedEvent
 from .session_deleted_event import SessionDeletedEvent
 from .session_renamed_event import SessionRenamedEvent
+from .artifact_updated_event import ArtifactUpdatedEvent
 from .permission_asked_event import PermissionAskedEvent
 from .provider_updated_event import ProviderUpdatedEvent
 from .server_connected_event import ServerConnectedEvent
@@ -42,6 +43,7 @@ from .tui_prompt_append_event import TuiPromptAppendEvent
 from .websearch_updated_event import WebsearchUpdatedEvent
 from .worktree_resolved_event import WorktreeResolvedEvent
 from .credential_updated_event import CredentialUpdatedEvent
+from .env_secret_updated_event import EnvSecretUpdatedEvent
 from .filesystem_changed_event import FilesystemChangedEvent
 from .mcp_status_changed_event import McpStatusChangedEvent
 from .permission_replied_event import PermissionRepliedEvent
@@ -64,6 +66,7 @@ from .models_dev_refreshed_event import ModelsDevRefreshedEvent
 from .persistent_pty_added_event import PersistentPtyAddedEvent
 from .session_step_started_event import SessionStepStartedEvent
 from .session_text_started_event import SessionTextStartedEvent
+from .session_tool_durable_event import SessionToolDurableEvent
 from .session_tool_success_event import SessionToolSuccessEvent
 from .mcp_resources_changed_event import McpResourcesChangedEvent
 from .session_revert_staged_event import SessionRevertStagedEvent
@@ -71,7 +74,9 @@ from .session_shell_started_event import SessionShellStartedEvent
 from .session_step_streamed_event import SessionStepStreamedEvent
 from .session_tool_progress_event import SessionToolProgressEvent
 from .session_usage_updated_event import SessionUsageUpdatedEvent
+from .experimental_mcp_event_event import ExperimentalMcpEventEvent
 from .persistent_pty_removed_event import PersistentPtyRemovedEvent
+from .persistent_pty_updated_event import PersistentPtyUpdatedEvent
 from .session_agent_selected_event import SessionAgentSelectedEvent
 from .session_inbox_enqueued_event import SessionInboxEnqueuedEvent
 from .session_model_selected_event import SessionModelSelectedEvent
@@ -82,16 +87,22 @@ from .session_reasoning_delta_event import SessionReasoningDeltaEvent
 from .session_reasoning_ended_event import SessionReasoningEndedEvent
 from .session_retry_scheduled_event import SessionRetryScheduledEvent
 from .session_skill_activated_event import SessionSkillActivatedEvent
+from .experimental_job_updated_event import ExperimentalJobUpdatedEvent
 from .session_compaction_delta_event import SessionCompactionDeltaEvent
 from .session_compaction_ended_event import SessionCompactionEndedEvent
 from .session_execution_failed_event import SessionExecutionFailedEvent
 from .session_metadata_updated_event import SessionMetadataUpdatedEvent
 from .session_revert_committed_event import SessionRevertCommittedEvent
+from .session_step_first_token_event import SessionStepFirstTokenEvent
 from .session_tool_input_delta_event import SessionToolInputDeltaEvent
 from .session_tool_input_ended_event import SessionToolInputEndedEvent
+from .experimental_push_updated_event import ExperimentalPushUpdatedEvent
+from .experimental_space_resync_event import ExperimentalSpaceResyncEvent
 from .session_compaction_failed_event import SessionCompactionFailedEvent
 from .session_execution_started_event import SessionExecutionStartedEvent
 from .session_reasoning_started_event import SessionReasoningStartedEvent
+from .experimental_space_deleted_event import ExperimentalSpaceDeletedEvent
+from .experimental_space_updated_event import ExperimentalSpaceUpdatedEvent
 from .session_compaction_started_event import SessionCompactionStartedEvent
 from .session_tool_input_started_event import SessionToolInputStartedEvent
 from .session_execution_succeeded_event import SessionExecutionSucceededEvent
@@ -138,6 +149,7 @@ Event: TypeAlias = Union[
     SessionShellStartedEvent,
     SessionShellEndedEvent,
     SessionStepStartedEvent,
+    SessionStepFirstTokenEvent,
     SessionStepStreamedEvent,
     SessionStepEndedEvent,
     SessionStepFailedEvent,
@@ -151,6 +163,7 @@ Event: TypeAlias = Union[
     SessionToolInputDeltaEvent,
     SessionToolInputEndedEvent,
     SessionToolCalledEvent,
+    SessionToolDurableEvent,
     SessionToolProgressEvent,
     SessionToolSuccessEvent,
     SessionToolFailedEvent,
@@ -179,13 +192,18 @@ Event: TypeAlias = Union[
     PtyDeletedEvent,
     PersistentPtyAddedEvent,
     PersistentPtyRemovedEvent,
+    PersistentPtyUpdatedEvent,
     ShellCreatedEvent,
     ShellExitedEvent,
     ShellDeletedEvent,
+    ExperimentalJobUpdatedEvent,
     FormCreatedEvent,
     FormRepliedEvent,
     FormCancelledEvent,
     WebsearchUpdatedEvent,
+    ExperimentalPushUpdatedEvent,
+    ArtifactUpdatedEvent,
+    EnvSecretUpdatedEvent,
     SessionStatusUpdated,
     SessionIdleEvent,
     TuiPromptAppendEvent,
@@ -197,6 +215,10 @@ Event: TypeAlias = Union[
     VcsBranchUpdatedEvent,
     McpStatusChangedEvent,
     McpResourcesChangedEvent,
+    ExperimentalMcpEventEvent,
+    ExperimentalSpaceResyncEvent,
+    ExperimentalSpaceUpdatedEvent,
+    ExperimentalSpaceDeletedEvent,
     RpcEvent,
     ServerConnectedEvent,
 ]

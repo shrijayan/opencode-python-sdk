@@ -6,6 +6,7 @@ from typing_extensions import Literal
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .config_model_short import ConfigModelShort
 from .permission_ruleset import PermissionRuleset
 
 __all__ = ["ConfigAgent", "Model", "Request"]
@@ -60,7 +61,7 @@ class ConfigAgent(BaseModel):
 
     mode: Optional[Literal["subagent", "primary", "all"]] = None
 
-    model: Union[str, Model, None] = None
+    model: Union[ConfigModelShort, Model, None] = None
 
     permissions: Optional[PermissionRuleset] = None
 

@@ -31,6 +31,7 @@ from ...types.vc_base_response import VcBaseResponse
 from ...types.vc_diff_response import VcDiffResponse
 from ...types.vc_status_response import VcStatusResponse
 from ...types.shared_params.vcs_mode import VcsMode
+from ...types.shared_params.vcs_untracked import VcsUntracked
 
 __all__ = ["VcsResource", "AsyncVcsResource"]
 
@@ -104,6 +105,7 @@ class VcsResource(SyncAPIResource):
         base: Optional[str] | Omit = omit,
         context: Optional[int] | Omit = omit,
         location: Optional[vc_diff_params.Location] | Omit = omit,
+        untracked: Optional[VcsUntracked] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -139,6 +141,7 @@ class VcsResource(SyncAPIResource):
                         "base": base,
                         "context": context,
                         "location": location,
+                        "untracked": untracked,
                     },
                     vc_diff_params.VcDiffParams,
                 ),
@@ -332,6 +335,7 @@ class AsyncVcsResource(AsyncAPIResource):
         base: Optional[str] | Omit = omit,
         context: Optional[int] | Omit = omit,
         location: Optional[vc_diff_params.Location] | Omit = omit,
+        untracked: Optional[VcsUntracked] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -367,6 +371,7 @@ class AsyncVcsResource(AsyncAPIResource):
                         "base": base,
                         "context": context,
                         "location": location,
+                        "untracked": untracked,
                     },
                     vc_diff_params.VcDiffParams,
                 ),

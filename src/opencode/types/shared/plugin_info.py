@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Dict, Optional
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .plugin_id import PluginID
 from .plugin_state import PluginState
 from .plugin_source import PluginSource
 from .plugin_features import PluginFeatures
@@ -19,7 +20,7 @@ class PluginInfo(BaseModel):
 
     state: PluginState
 
-    id: Optional[str] = None
+    id: Optional[PluginID] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

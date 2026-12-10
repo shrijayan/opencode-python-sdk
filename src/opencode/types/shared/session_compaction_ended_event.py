@@ -14,7 +14,7 @@ from .session_id import SessionID
 from .location_ref import LocationRef
 from .event_version import EventVersion
 from .token_usage_info import TokenUsageInfo
-from .session_message_native4 import SessionMessageNative4
+from .session_message_native import SessionMessageNative
 
 __all__ = ["SessionCompactionEndedEvent", "Data", "Durable"]
 
@@ -30,7 +30,7 @@ class Data(BaseModel):
 
     model: Optional[ModelRef] = None
 
-    native: Optional[SessionMessageNative4] = None
+    native: Optional[SessionMessageNative] = None
 
     tokens: Optional[TokenUsageInfo] = None
 

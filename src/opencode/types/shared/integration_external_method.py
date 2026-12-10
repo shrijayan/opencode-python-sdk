@@ -6,7 +6,7 @@ from typing_extensions import Literal
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
-from .form_fields3 import FormFields3
+from .form_fields import FormFields
 from .integration_method_id import IntegrationMethodID
 
 __all__ = ["IntegrationExternalMethod"]
@@ -19,7 +19,7 @@ class IntegrationExternalMethod(BaseModel):
 
     type: Literal["external"]
 
-    form: Optional[FormFields3] = None
+    form: Optional[FormFields] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

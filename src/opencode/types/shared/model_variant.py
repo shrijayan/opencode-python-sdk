@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Dict, Optional
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
-from .model_settings import ModelSettings
+from .model_variant_settings import ModelVariantSettings
 
 __all__ = ["ModelVariant"]
 
@@ -17,7 +17,7 @@ class ModelVariant(BaseModel):
 
     headers: Optional[Dict[str, str]] = None
 
-    settings: Optional[ModelSettings] = None
+    settings: Optional[ModelVariantSettings] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

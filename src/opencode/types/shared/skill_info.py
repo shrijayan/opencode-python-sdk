@@ -16,6 +16,10 @@ class SkillInfo(BaseModel):
     id: SkillID
 
     content: str
+    """The SKILL.md body.
+
+    Empty for a skill whose body loads on demand, such as an MCP skill.
+    """
 
     name: SkillName
 

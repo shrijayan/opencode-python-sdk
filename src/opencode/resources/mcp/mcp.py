@@ -6,6 +6,22 @@ from typing import Optional
 
 import httpx
 
+from .app import (
+    AppResource,
+    AsyncAppResource,
+    AppResourceWithRawResponse,
+    AsyncAppResourceWithRawResponse,
+    AppResourceWithStreamingResponse,
+    AsyncAppResourceWithStreamingResponse,
+)
+from .client import (
+    ClientResource,
+    AsyncClientResource,
+    ClientResourceWithRawResponse,
+    AsyncClientResourceWithRawResponse,
+    ClientResourceWithStreamingResponse,
+    AsyncClientResourceWithStreamingResponse,
+)
 from ...types import mcp_add_params, mcp_list_params, mcp_remove_params, mcp_connect_params, mcp_disconnect_params
 from ..._types import Body, Omit, Query, Headers, NoneType, NotGiven, omit, not_given
 from ..._utils import path_template, maybe_transform, async_maybe_transform
@@ -35,6 +51,14 @@ class McpResource(SyncAPIResource):
     @cached_property
     def resource(self) -> ResourceResource:
         return ResourceResource(self._client)
+
+    @cached_property
+    def client(self) -> ClientResource:
+        return ClientResource(self._client)
+
+    @cached_property
+    def app(self) -> AppResource:
+        return AppResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> McpResourceWithRawResponse:
@@ -255,6 +279,14 @@ class AsyncMcpResource(AsyncAPIResource):
     @cached_property
     def resource(self) -> AsyncResourceResource:
         return AsyncResourceResource(self._client)
+
+    @cached_property
+    def client(self) -> AsyncClientResource:
+        return AsyncClientResource(self._client)
+
+    @cached_property
+    def app(self) -> AsyncAppResource:
+        return AsyncAppResource(self._client)
 
     @cached_property
     def with_raw_response(self) -> AsyncMcpResourceWithRawResponse:
@@ -495,6 +527,14 @@ class McpResourceWithRawResponse:
     def resource(self) -> ResourceResourceWithRawResponse:
         return ResourceResourceWithRawResponse(self._mcp.resource)
 
+    @cached_property
+    def client(self) -> ClientResourceWithRawResponse:
+        return ClientResourceWithRawResponse(self._mcp.client)
+
+    @cached_property
+    def app(self) -> AppResourceWithRawResponse:
+        return AppResourceWithRawResponse(self._mcp.app)
+
 
 class AsyncMcpResourceWithRawResponse:
     def __init__(self, mcp: AsyncMcpResource) -> None:
@@ -519,6 +559,14 @@ class AsyncMcpResourceWithRawResponse:
     @cached_property
     def resource(self) -> AsyncResourceResourceWithRawResponse:
         return AsyncResourceResourceWithRawResponse(self._mcp.resource)
+
+    @cached_property
+    def client(self) -> AsyncClientResourceWithRawResponse:
+        return AsyncClientResourceWithRawResponse(self._mcp.client)
+
+    @cached_property
+    def app(self) -> AsyncAppResourceWithRawResponse:
+        return AsyncAppResourceWithRawResponse(self._mcp.app)
 
 
 class McpResourceWithStreamingResponse:
@@ -545,6 +593,14 @@ class McpResourceWithStreamingResponse:
     def resource(self) -> ResourceResourceWithStreamingResponse:
         return ResourceResourceWithStreamingResponse(self._mcp.resource)
 
+    @cached_property
+    def client(self) -> ClientResourceWithStreamingResponse:
+        return ClientResourceWithStreamingResponse(self._mcp.client)
+
+    @cached_property
+    def app(self) -> AppResourceWithStreamingResponse:
+        return AppResourceWithStreamingResponse(self._mcp.app)
+
 
 class AsyncMcpResourceWithStreamingResponse:
     def __init__(self, mcp: AsyncMcpResource) -> None:
@@ -569,3 +625,11 @@ class AsyncMcpResourceWithStreamingResponse:
     @cached_property
     def resource(self) -> AsyncResourceResourceWithStreamingResponse:
         return AsyncResourceResourceWithStreamingResponse(self._mcp.resource)
+
+    @cached_property
+    def client(self) -> AsyncClientResourceWithStreamingResponse:
+        return AsyncClientResourceWithStreamingResponse(self._mcp.client)
+
+    @cached_property
+    def app(self) -> AsyncAppResourceWithStreamingResponse:
+        return AsyncAppResourceWithStreamingResponse(self._mcp.app)

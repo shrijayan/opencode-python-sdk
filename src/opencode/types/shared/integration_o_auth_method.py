@@ -6,7 +6,7 @@ from typing_extensions import Literal
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
-from .form_fields1 import FormFields1
+from .form_fields import FormFields
 from .integration_method_id import IntegrationMethodID
 
 __all__ = ["IntegrationOAuthMethod"]
@@ -19,7 +19,7 @@ class IntegrationOAuthMethod(BaseModel):
 
     type: Literal["oauth"]
 
-    form: Optional[FormFields1] = None
+    form: Optional[FormFields] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

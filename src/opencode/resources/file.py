@@ -8,7 +8,14 @@ from typing_extensions import Literal
 
 import httpx
 
-from ..types import file_find_params, file_list_params, file_read_params, file_write_params
+from ..types import (
+    file_find_params,
+    file_list_params,
+    file_read_params,
+    file_watch_params,
+    file_write_params,
+    file_unwatch_params,
+)
 from .._files import read_file_content, async_read_file_content
 from .._types import (
     Body,
@@ -190,6 +197,90 @@ class FileResource(SyncAPIResource):
                 extra_body=extra_body,
                 timeout=timeout,
                 query=maybe_transform({"location": location}, file_read_params.FileReadParams),
+            ),
+            cast_to=NoneType,
+        )
+
+    def unwatch(
+        self,
+        *,
+        path: str,
+        location: Optional[file_unwatch_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Stop watching one file relative to the requested location. Experimental: may
+        change without compatibility guarantees.
+
+        Args:
+          path: A file path relative to the requested location.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._delete(
+            "/api/experimental/fs/watch",
+            body=maybe_transform({"path": path}, file_unwatch_params.FileUnwatchParams),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"location": location}, file_unwatch_params.FileUnwatchParams),
+            ),
+            cast_to=NoneType,
+        )
+
+    def watch(
+        self,
+        *,
+        path: str,
+        location: Optional[file_watch_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Watch one file relative to the requested location for 24 hours, publishing
+        filesystem.changed on that location when it changes. Watching an already watched
+        file resets its expiry. Paths follow read confinement. Experimental: may change
+        without compatibility guarantees.
+
+        Args:
+          path: A file path relative to the requested location.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return self._post(
+            "/api/experimental/fs/watch",
+            body=maybe_transform({"path": path}, file_watch_params.FileWatchParams),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform({"location": location}, file_watch_params.FileWatchParams),
             ),
             cast_to=NoneType,
         )
@@ -400,6 +491,90 @@ class AsyncFileResource(AsyncAPIResource):
             cast_to=NoneType,
         )
 
+    async def unwatch(
+        self,
+        *,
+        path: str,
+        location: Optional[file_unwatch_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Stop watching one file relative to the requested location. Experimental: may
+        change without compatibility guarantees.
+
+        Args:
+          path: A file path relative to the requested location.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._delete(
+            "/api/experimental/fs/watch",
+            body=await async_maybe_transform({"path": path}, file_unwatch_params.FileUnwatchParams),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"location": location}, file_unwatch_params.FileUnwatchParams),
+            ),
+            cast_to=NoneType,
+        )
+
+    async def watch(
+        self,
+        *,
+        path: str,
+        location: Optional[file_watch_params.Location] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> None:
+        """
+        Watch one file relative to the requested location for 24 hours, publishing
+        filesystem.changed on that location when it changes. Watching an already watched
+        file resets its expiry. Paths follow read confinement. Experimental: may change
+        without compatibility guarantees.
+
+        Args:
+          path: A file path relative to the requested location.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        extra_headers = {"Accept": "*/*", **(extra_headers or {})}
+        return await self._post(
+            "/api/experimental/fs/watch",
+            body=await async_maybe_transform({"path": path}, file_watch_params.FileWatchParams),
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform({"location": location}, file_watch_params.FileWatchParams),
+            ),
+            cast_to=NoneType,
+        )
+
     async def write(
         self,
         *,
@@ -465,6 +640,12 @@ class FileResourceWithRawResponse:
         self.read = to_raw_response_wrapper(
             file.read,
         )
+        self.unwatch = to_raw_response_wrapper(
+            file.unwatch,
+        )
+        self.watch = to_raw_response_wrapper(
+            file.watch,
+        )
         self.write = to_raw_response_wrapper(
             file.write,
         )
@@ -482,6 +663,12 @@ class AsyncFileResourceWithRawResponse:
         )
         self.read = async_to_raw_response_wrapper(
             file.read,
+        )
+        self.unwatch = async_to_raw_response_wrapper(
+            file.unwatch,
+        )
+        self.watch = async_to_raw_response_wrapper(
+            file.watch,
         )
         self.write = async_to_raw_response_wrapper(
             file.write,
@@ -501,6 +688,12 @@ class FileResourceWithStreamingResponse:
         self.read = to_streamed_response_wrapper(
             file.read,
         )
+        self.unwatch = to_streamed_response_wrapper(
+            file.unwatch,
+        )
+        self.watch = to_streamed_response_wrapper(
+            file.watch,
+        )
         self.write = to_streamed_response_wrapper(
             file.write,
         )
@@ -518,6 +711,12 @@ class AsyncFileResourceWithStreamingResponse:
         )
         self.read = async_to_streamed_response_wrapper(
             file.read,
+        )
+        self.unwatch = async_to_streamed_response_wrapper(
+            file.unwatch,
+        )
+        self.watch = async_to_streamed_response_wrapper(
+            file.watch,
         )
         self.write = async_to_streamed_response_wrapper(
             file.write,

@@ -28,6 +28,7 @@ class TestModel:
             location={
                 "directory": "string",
             },
+            types=["string"],
         )
         assert_matches_type(ModelListResponse, model, path=["response"])
 
@@ -102,6 +103,7 @@ class TestAsyncModel:
             location={
                 "directory": "string",
             },
+            types=["string"],
         )
         assert_matches_type(ModelListResponse, model, path=["response"])
 

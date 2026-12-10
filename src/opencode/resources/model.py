@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Iterable, Optional
 
 import httpx
 
@@ -20,6 +20,7 @@ from .._response import (
 from .._base_client import make_request_options
 from ..types.model_list_response import ModelListResponse
 from ..types.model_default_response import ModelDefaultResponse
+from ..types.shared_params.model_type import ModelType
 
 __all__ = ["ModelResource", "AsyncModelResource"]
 
@@ -48,6 +49,7 @@ class ModelResource(SyncAPIResource):
         self,
         *,
         location: Optional[model_list_params.Location] | Omit = omit,
+        types: Optional[Iterable[ModelType]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -56,10 +58,14 @@ class ModelResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ModelListResponse:
         """
-        Retrieve the current snapshot of available models ordered by release date. The
-        snapshot may precede initial plugin settlement.
+        Retrieve the current snapshot of available models of the requested types, chat
+        by default, ordered by release date within each type. The snapshot may precede
+        initial plugin settlement.
 
         Args:
+          types: Only list models of these types. Defaults to chat, the only type offered for
+              sessions.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -75,7 +81,13 @@ class ModelResource(SyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=maybe_transform({"location": location}, model_list_params.ModelListParams),
+                query=maybe_transform(
+                    {
+                        "location": location,
+                        "types": types,
+                    },
+                    model_list_params.ModelListParams,
+                ),
             ),
             cast_to=ModelListResponse,
         )
@@ -140,6 +152,7 @@ class AsyncModelResource(AsyncAPIResource):
         self,
         *,
         location: Optional[model_list_params.Location] | Omit = omit,
+        types: Optional[Iterable[ModelType]] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -148,10 +161,14 @@ class AsyncModelResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> ModelListResponse:
         """
-        Retrieve the current snapshot of available models ordered by release date. The
-        snapshot may precede initial plugin settlement.
+        Retrieve the current snapshot of available models of the requested types, chat
+        by default, ordered by release date within each type. The snapshot may precede
+        initial plugin settlement.
 
         Args:
+          types: Only list models of these types. Defaults to chat, the only type offered for
+              sessions.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -167,7 +184,13 @@ class AsyncModelResource(AsyncAPIResource):
                 extra_query=extra_query,
                 extra_body=extra_body,
                 timeout=timeout,
-                query=await async_maybe_transform({"location": location}, model_list_params.ModelListParams),
+                query=await async_maybe_transform(
+                    {
+                        "location": location,
+                        "types": types,
+                    },
+                    model_list_params.ModelListParams,
+                ),
             ),
             cast_to=ModelListResponse,
         )

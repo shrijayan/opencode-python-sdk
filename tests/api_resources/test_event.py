@@ -21,6 +21,13 @@ class TestEvent:
         event_stream.response.close()
 
     @parametrize
+    def test_method_subscribe_with_all_params(self, client: Opencode) -> None:
+        event_stream = client.event.subscribe(
+            types=["string"],
+        )
+        event_stream.response.close()
+
+    @parametrize
     def test_raw_response_subscribe(self, client: Opencode) -> None:
         response = client.event.with_raw_response.subscribe()
 
@@ -48,6 +55,13 @@ class TestAsyncEvent:
     @parametrize
     async def test_method_subscribe(self, async_client: AsyncOpencode) -> None:
         event_stream = await async_client.event.subscribe()
+        await event_stream.response.aclose()
+
+    @parametrize
+    async def test_method_subscribe_with_all_params(self, async_client: AsyncOpencode) -> None:
+        event_stream = await async_client.event.subscribe(
+            types=["string"],
+        )
         await event_stream.response.aclose()
 
     @parametrize

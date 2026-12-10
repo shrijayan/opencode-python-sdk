@@ -32,6 +32,8 @@ class Time(  # type: ignore[call-arg]
 
     archived: float
 
+    busy: float
+
     idle: float
 
     viewed: float

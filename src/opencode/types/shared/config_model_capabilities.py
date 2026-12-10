@@ -5,12 +5,15 @@ from typing import TYPE_CHECKING, Dict, List, Optional
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .tool_freeform_format import ToolFreeformFormat
 from .config_model_reasoning import ConfigModelReasoning
 
 __all__ = ["ConfigModelCapabilities"]
 
 
 class ConfigModelCapabilities(BaseModel):
+    freeform: Optional[List[ToolFreeformFormat]] = None
+
     input: Optional[List[str]] = None
 
     output: Optional[List[str]] = None

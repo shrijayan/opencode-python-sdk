@@ -14,6 +14,13 @@ class PromptAgentAttachment(  # type: ignore[call-arg]
     total=False,
     extra_items=object,  # pyright: ignore[reportGeneralTypeIssues]
 ):
+    """An agent @-mentioned in the prompt, such as @explore, to suggest the model use
+    it.
+
+    Only the @name in text reaches the model; this records which agent it names and
+    doesn't change the session's own agent.
+    """
+
     name: Required[str]
 
     mention: PromptMention

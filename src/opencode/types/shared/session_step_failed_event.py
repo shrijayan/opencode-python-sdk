@@ -16,7 +16,7 @@ from .event_version import EventVersion
 from .relative_path import RelativePath
 from .token_usage_info import TokenUsageInfo
 from .session_message_id import SessionMessageID
-from .session_message_native6 import SessionMessageNative6
+from .session_message_native import SessionMessageNative
 from .session_structured_error import SessionStructuredError
 
 __all__ = ["SessionStepFailedEvent", "Data", "Durable"]
@@ -35,7 +35,7 @@ class Data(BaseModel):
 
     finish: Optional[Literal["content-filter"]] = None
 
-    native: Optional[SessionMessageNative6] = None
+    native: Optional[SessionMessageNative] = None
 
     raw_finish: Optional[str] = FieldInfo(alias="rawFinish", default=None)
 

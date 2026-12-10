@@ -72,6 +72,7 @@ class TestVcs:
             location={
                 "directory": "string",
             },
+            untracked="files",
         )
         assert_matches_type(VcDiffResponse, vc, path=["response"])
 
@@ -258,6 +259,7 @@ class TestAsyncVcs:
             location={
                 "directory": "string",
             },
+            untracked="files",
         )
         assert_matches_type(VcDiffResponse, vc, path=["response"])
 
