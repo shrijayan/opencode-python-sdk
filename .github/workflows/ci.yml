@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   lint:
-    name: Lint and types
+    # The name is a required status check of main's ruleset.
+    name: Lint, types, generated code
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
