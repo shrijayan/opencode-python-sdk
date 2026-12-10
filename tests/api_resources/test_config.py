@@ -19,16 +19,24 @@ class TestConfig:
 
     @parametrize
     def test_method_update(self, client: Opencode) -> None:
+        config = client.config.update()
+        assert config is None
+
+    @parametrize
+    def test_method_update_with_all_params(self, client: Opencode) -> None:
         config = client.config.update(
+            agents={"foo": {}},
+            experimental={
+                "env_secrets": True,
+                "mcp_apps": True,
+            },
             shell="shell",
         )
         assert config is None
 
     @parametrize
     def test_raw_response_update(self, client: Opencode) -> None:
-        response = client.config.with_raw_response.update(
-            shell="shell",
-        )
+        response = client.config.with_raw_response.update()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -37,9 +45,7 @@ class TestConfig:
 
     @parametrize
     def test_streaming_response_update(self, client: Opencode) -> None:
-        with client.config.with_streaming_response.update(
-            shell="shell",
-        ) as response:
+        with client.config.with_streaming_response.update() as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
@@ -115,16 +121,24 @@ class TestAsyncConfig:
 
     @parametrize
     async def test_method_update(self, async_client: AsyncOpencode) -> None:
+        config = await async_client.config.update()
+        assert config is None
+
+    @parametrize
+    async def test_method_update_with_all_params(self, async_client: AsyncOpencode) -> None:
         config = await async_client.config.update(
+            agents={"foo": {}},
+            experimental={
+                "env_secrets": True,
+                "mcp_apps": True,
+            },
             shell="shell",
         )
         assert config is None
 
     @parametrize
     async def test_raw_response_update(self, async_client: AsyncOpencode) -> None:
-        response = await async_client.config.with_raw_response.update(
-            shell="shell",
-        )
+        response = await async_client.config.with_raw_response.update()
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -133,9 +147,7 @@ class TestAsyncConfig:
 
     @parametrize
     async def test_streaming_response_update(self, async_client: AsyncOpencode) -> None:
-        async with async_client.config.with_streaming_response.update(
-            shell="shell",
-        ) as response:
+        async with async_client.config.with_streaming_response.update() as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 

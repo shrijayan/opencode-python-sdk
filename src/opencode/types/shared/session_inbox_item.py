@@ -23,6 +23,11 @@ __all__ = [
 
 class SessionInboxItemVariant0(BaseModel):
     delivery: SessionInboxDelivery
+    """steer delivers before the agent's next model call, even mid-work.
+
+    queue waits until the agent finishes its current work, then delivers one queued
+    item at a time. Sending defaults to steer.
+    """
 
     payload: SessionInboxUserPayload
 
@@ -43,6 +48,11 @@ class SessionInboxItemVariant0(BaseModel):
 
 class SessionInboxItemVariant1(BaseModel):
     delivery: SessionInboxDelivery
+    """steer delivers before the agent's next model call, even mid-work.
+
+    queue waits until the agent finishes its current work, then delivers one queued
+    item at a time. Sending defaults to steer.
+    """
 
     payload: SessionInboxSyntheticPayload
 
@@ -63,6 +73,11 @@ class SessionInboxItemVariant1(BaseModel):
 
 class SessionInboxItemVariant2(BaseModel):
     delivery: SessionInboxDelivery
+    """steer delivers before the agent's next model call, even mid-work.
+
+    queue waits until the agent finishes its current work, then delivers one queued
+    item at a time. Sending defaults to steer.
+    """
 
     payload: SessionInboxCompactionPayload
 
@@ -83,6 +98,11 @@ class SessionInboxItemVariant2(BaseModel):
 
 class SessionInboxItemVariant3(BaseModel):
     delivery: SessionInboxDelivery
+    """steer delivers before the agent's next model call, even mid-work.
+
+    queue waits until the agent finishes its current work, then delivers one queued
+    item at a time. Sending defaults to steer.
+    """
 
     payload: SessionInboxMovePayload1
 

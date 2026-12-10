@@ -29,6 +29,8 @@ class Time(BaseModel):
 
     archived: Optional[float] = None
 
+    busy: Optional[float] = None
+
     idle: Optional[float] = None
 
     viewed: Optional[float] = None

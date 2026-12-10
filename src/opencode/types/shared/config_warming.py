@@ -1,6 +1,7 @@
 # File generated from our OpenAPI spec by Ferrule. See CONTRIBUTING.md for details.
 
-from typing import TYPE_CHECKING, Dict, Optional
+from typing import TYPE_CHECKING, Dict, Union, Optional
+from typing_extensions import Literal
 
 from pydantic import Field as FieldInfo
 
@@ -12,7 +13,7 @@ __all__ = ["ConfigWarming"]
 class ConfigWarming(BaseModel):
     duration: Optional[str] = None
 
-    interval: Optional[str] = None
+    interval: Union[Literal["auto"], str, None] = None
 
     prompt: Optional[str] = None
 

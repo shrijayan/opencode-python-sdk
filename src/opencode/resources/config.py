@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Dict, Optional
 
 import httpx
 
@@ -47,7 +47,9 @@ class ConfigResource(SyncAPIResource):
     def update(
         self,
         *,
-        shell: Optional[str],
+        agents: Dict[str, object] | Omit = omit,
+        experimental: config_update_params.Experimental | Omit = omit,
+        shell: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -70,7 +72,14 @@ class ConfigResource(SyncAPIResource):
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return self._patch(
             "/api/experimental/config",
-            body=maybe_transform({"shell": shell}, config_update_params.ConfigUpdateParams),
+            body=maybe_transform(
+                {
+                    "agents": agents,
+                    "experimental": experimental,
+                    "shell": shell,
+                },
+                config_update_params.ConfigUpdateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),
@@ -156,7 +165,9 @@ class AsyncConfigResource(AsyncAPIResource):
     async def update(
         self,
         *,
-        shell: Optional[str],
+        agents: Dict[str, object] | Omit = omit,
+        experimental: config_update_params.Experimental | Omit = omit,
+        shell: Optional[str] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -179,7 +190,14 @@ class AsyncConfigResource(AsyncAPIResource):
         extra_headers = {"Accept": "*/*", **(extra_headers or {})}
         return await self._patch(
             "/api/experimental/config",
-            body=await async_maybe_transform({"shell": shell}, config_update_params.ConfigUpdateParams),
+            body=await async_maybe_transform(
+                {
+                    "agents": agents,
+                    "experimental": experimental,
+                    "shell": shell,
+                },
+                config_update_params.ConfigUpdateParams,
+            ),
             options=make_request_options(
                 extra_headers=extra_headers, extra_query=extra_query, extra_body=extra_body, timeout=timeout
             ),

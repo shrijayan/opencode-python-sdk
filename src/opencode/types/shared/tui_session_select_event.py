@@ -7,14 +7,14 @@ from pydantic import Field as FieldInfo
 
 from .event_id import EventID
 from ..._models import BaseModel
-from .session_id1 import SessionID1
+from .session_id import SessionID
 from .location_ref import LocationRef
 
 __all__ = ["TuiSessionSelectEvent", "Data"]
 
 
 class Data(BaseModel):
-    session_id: SessionID1 = FieldInfo(alias="sessionID")
+    session_id: SessionID = FieldInfo(alias="sessionID")
     """Session ID to navigate to"""
 
     if TYPE_CHECKING:

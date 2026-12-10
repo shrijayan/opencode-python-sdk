@@ -109,7 +109,9 @@ class OauthResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Complete a code-based OAuth attempt and store the resulting credential.
+        Complete a code-based OAuth attempt and store the resulting credential. For an
+        automatic attempt with `paste`, `code` is the redirect URL copied from the
+        browser, and the result arrives through the attempt status.
 
         Args:
           extra_headers: Send extra headers
@@ -318,7 +320,9 @@ class AsyncOauthResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> None:
         """
-        Complete a code-based OAuth attempt and store the resulting credential.
+        Complete a code-based OAuth attempt and store the resulting credential. For an
+        automatic attempt with `paste`, `code` is the redirect URL copied from the
+        browser, and the result arrives through the attempt status.
 
         Args:
           extra_headers: Send extra headers

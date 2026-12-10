@@ -19,6 +19,11 @@ __all__ = ["SessionInboxDeliveryChangedEvent", "Data", "Durable"]
 
 class Data(BaseModel):
     delivery: SessionInboxDelivery
+    """steer delivers before the agent's next model call, even mid-work.
+
+    queue waits until the agent finishes its current work, then delivers one queued
+    item at a time. Sending defaults to steer.
+    """
 
     inbox_id: SessionMessageID = FieldInfo(alias="inboxID")
 

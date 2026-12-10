@@ -6,7 +6,7 @@ from typing_extensions import Literal
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
-from .form_fields2 import FormFields2
+from .form_fields import FormFields
 
 __all__ = ["IntegrationKeyMethod"]
 
@@ -14,7 +14,7 @@ __all__ = ["IntegrationKeyMethod"]
 class IntegrationKeyMethod(BaseModel):
     type: Literal["key"]
 
-    form: Optional[FormFields2] = None
+    form: Optional[FormFields] = None
 
     label: Optional[str] = None
 

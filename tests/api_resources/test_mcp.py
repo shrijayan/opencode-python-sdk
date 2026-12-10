@@ -61,6 +61,7 @@ class TestMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -82,6 +83,7 @@ class TestMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -106,6 +108,7 @@ class TestMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -131,6 +134,7 @@ class TestMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -159,6 +163,7 @@ class TestMcp:
                     "cwd": "string",
                     "disabled": True,
                     "environment": {"foo": "string"},
+                    "pool": True,
                     "protocol": "legacy",
                     "timeout": {
                         "catalog": 0,
@@ -363,6 +368,7 @@ class TestAsyncMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -384,6 +390,7 @@ class TestAsyncMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -408,6 +415,7 @@ class TestAsyncMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -433,6 +441,7 @@ class TestAsyncMcp:
                 "cwd": "string",
                 "disabled": True,
                 "environment": {"foo": "string"},
+                "pool": True,
                 "protocol": "legacy",
                 "timeout": {
                     "catalog": 0,
@@ -461,6 +470,7 @@ class TestAsyncMcp:
                     "cwd": "string",
                     "disabled": True,
                     "environment": {"foo": "string"},
+                    "pool": True,
                     "protocol": "legacy",
                     "timeout": {
                         "catalog": 0,

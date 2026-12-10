@@ -56,14 +56,14 @@ command = client.command.list()
 print(command)
 ```
 
-### `client.config.get` (GET /api/config)
+### `client.config.update` (PATCH /api/experimental/config)
 
 ```python
 from opencode import Opencode
 
 client = Opencode()
 
-config = client.config.get()
+config = client.config.update()
 print(config)
 ```
 
@@ -76,6 +76,17 @@ client = Opencode()
 
 credential = client.credential.list()
 print(credential)
+```
+
+### `client.debug.heap_dump` (POST /api/debug/heap-dump)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+debug = client.debug.heap_dump()
+print(debug)
 ```
 
 ### `client.debug.location.list` (GET /api/debug/location)
@@ -111,6 +122,171 @@ persistent_pty = client.experimental.persistent_pty.handoff()
 print(persistent_pty)
 ```
 
+### `client.experimental.artifacts.list` (GET /api/experimental/artifacts)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+artifacts = client.experimental.artifacts.list()
+print(artifacts)
+```
+
+### `client.experimental.automation.list` (GET /api/experimental/automation)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+automation = client.experimental.automation.list()
+print(automation)
+```
+
+### `client.experimental.blob.list` (GET /api/experimental/blob)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+blob = client.experimental.blob.list()
+print(blob)
+```
+
+### `client.experimental.browser.tunnel` (GET /api/experimental/browser/tunnel)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+browser = client.experimental.browser.tunnel()
+print(browser)
+```
+
+### `client.experimental.job.list` (GET /api/experimental/job)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+job = client.experimental.job.list()
+print(job)
+```
+
+### `client.experimental.machine.list` (GET /api/experimental/machine)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+machine = client.experimental.machine.list()
+print(machine)
+```
+
+### `client.experimental.machine.file.list` (GET /api/experimental/machine/file/list)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+file = client.experimental.machine.file.list(path="path")
+print(file)
+```
+
+### `client.experimental.media.get` (GET /api/experimental/media/{hash})
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+media = client.experimental.media.get(hash="hash")
+print(media)
+```
+
+### `client.experimental.push.get` (GET /api/experimental/push)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+push = client.experimental.push.get()
+print(push)
+```
+
+### `client.experimental.push.device.update` (PATCH /api/experimental/push/device/{deviceID})
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+device = client.experimental.push.device.update(device_id="deviceID")
+print(device)
+```
+
+### `client.experimental.push.device.session.remove` (DELETE /api/experimental/push/device/{deviceID}/session/{sessionID})
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+session = client.experimental.push.device.session.remove(device_id="deviceID", session_id="sessionID")
+print(session)
+```
+
+### `client.experimental.push.session.remove` (DELETE /api/experimental/push/session/{sessionID})
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+session = client.experimental.push.session.remove(session_id="sessionID")
+print(session)
+```
+
+### `client.experimental.push.settings.set` (PUT /api/experimental/push/settings)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+settings = client.experimental.push.settings.set(paused=True)
+print(settings)
+```
+
+### `client.experimental.secret.list` (GET /api/experimental/secret)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+secret = client.experimental.secret.list()
+print(secret)
+```
+
+### `client.experimental.space.reset` (POST /api/experimental/space/reset)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+space = client.experimental.space.reset()
+print(space)
+```
+
 ### `client.file.list` (GET /api/fs/list)
 
 ```python
@@ -133,15 +309,56 @@ form = client.form.list()
 print(form)
 ```
 
-### `client.generate.text` (POST /api/experimental/generate)
+### `client.generate.decisions` (POST /api/experimental/generate/decisions)
 
 ```python
 from opencode import Opencode
 
 client = Opencode()
 
-generate = client.generate.text(prompt="prompt")
+generate = client.generate.decisions(
+    input=[
+        {
+            "text": "string",
+            "type": "text",
+        }
+    ],
+    model={
+        "id": "string",
+        "provider_id": "string",
+        "variant": "string",
+    },
+    questions=[
+        {
+            "criteria": {
+                "false": "string",
+                "true": "string",
+            },
+            "instructions": "string",
+            "name": "string",
+            "type": "predicate",
+        }
+    ],
+)
 print(generate)
+```
+
+### `client.generate.video.create` (POST /api/experimental/generate/video)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+video = client.generate.video.create(
+    model={
+        "id": "string",
+        "provider_id": "string",
+        "variant": "string",
+    },
+    prompt="prompt",
+)
+print(video)
 ```
 
 ### `client.integration.list` (GET /api/integration)
@@ -230,6 +447,28 @@ client = Opencode()
 
 resource = client.mcp.resource.catalog()
 print(resource)
+```
+
+### `client.mcp.client.token` (POST /api/experimental/client-mcp/token)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+client = client.mcp.client.token(name="name")
+print(client)
+```
+
+### `client.mcp.app.call` (POST /api/experimental/mcp/{server}/app/call)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+app = client.mcp.app.call(server="server", name="name", session_id="sessionID")
+print(app)
 ```
 
 ### `client.message.list` (GET /api/session/{sessionID}/message)
@@ -530,21 +769,14 @@ branch = client.vcs.branch.list()
 print(branch)
 ```
 
-### `client.voice.session` (POST /api/experimental/voice/session)
+### `client.voice.models` (GET /api/experimental/voice/models)
 
 ```python
 from opencode import Opencode
 
 client = Opencode()
 
-voice = client.voice.session(
-    model="model",
-    transport={
-        "dcid": 0,
-        "sdp": "string",
-        "type": "webrtc",
-    },
-)
+voice = client.voice.models()
 print(voice)
 ```
 
@@ -570,6 +802,28 @@ worktree = client.worktree.create(project_id="projectID")
 print(worktree)
 ```
 
+### `client.flag.get` (GET /api/experimental/flag)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+flag = client.flag.get()
+print(flag)
+```
+
+### `client.usage.limits` (GET /api/experimental/usage/limits)
+
+```python
+from opencode import Opencode
+
+client = Opencode()
+
+usage = client.usage.limits()
+print(usage)
+```
+
 ## Pagination
 
 ```python
@@ -578,7 +832,7 @@ from opencode import Opencode
 client = Opencode()
 
 # Iterating the page fetches the next pages as needed.
-for item in client.message.list(session_id="sessionID"):
+for item in client.experimental.blob.list():
     print(item)
 ```
 

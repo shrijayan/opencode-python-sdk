@@ -64,6 +64,10 @@ class InboxResource(SyncAPIResource):
         Change a pending inbox item's delivery mode. Steering wakes session execution.
 
         Args:
+          delivery: steer delivers before the agent's next model call, even mid-work. queue waits
+              until the agent finishes its current work, then delivers one queued item at a
+              time. Sending defaults to steer.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -98,8 +102,8 @@ class InboxResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> InboxListResponse:
         """
-        List durable enqueued session work not yet delivered, ordered by enqueue
-        sequence. Includes user, synthetic, compaction, and move items.
+        List user, synthetic, compaction and move items not yet delivered to the agent,
+        oldest first. Delivered user and synthetic items move to session.message.list.
 
         Args:
           extra_headers: Send extra headers
@@ -200,6 +204,10 @@ class AsyncInboxResource(AsyncAPIResource):
         Change a pending inbox item's delivery mode. Steering wakes session execution.
 
         Args:
+          delivery: steer delivers before the agent's next model call, even mid-work. queue waits
+              until the agent finishes its current work, then delivers one queued item at a
+              time. Sending defaults to steer.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -234,8 +242,8 @@ class AsyncInboxResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> InboxListResponse:
         """
-        List durable enqueued session work not yet delivered, ordered by enqueue
-        sequence. Includes user, synthetic, compaction, and move items.
+        List user, synthetic, compaction and move items not yet delivered to the agent,
+        oldest first. Delivered user and synthetic items move to session.message.list.
 
         Args:
           extra_headers: Send extra headers

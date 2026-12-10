@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Dict, Union, Optional
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .config_model_short import ConfigModelShort
 
 __all__ = ["ConfigCommand", "Model"]
 
@@ -36,7 +37,7 @@ class ConfigCommand(BaseModel):
 
     description: Optional[str] = None
 
-    model: Union[str, Model, None] = None
+    model: Union[ConfigModelShort, Model, None] = None
 
     subagent: Optional[bool] = None
 

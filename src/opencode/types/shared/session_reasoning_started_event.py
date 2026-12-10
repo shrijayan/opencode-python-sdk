@@ -12,7 +12,7 @@ from .session_id import SessionID
 from .location_ref import LocationRef
 from .event_version import EventVersion
 from .session_message_id import SessionMessageID
-from .session_message_native8 import SessionMessageNative8
+from .session_message_native import SessionMessageNative
 
 __all__ = ["SessionReasoningStartedEvent", "Data", "Durable"]
 
@@ -24,7 +24,7 @@ class Data(BaseModel):
 
     session_id: SessionID = FieldInfo(alias="sessionID")
 
-    native: Optional[SessionMessageNative8] = None
+    native: Optional[SessionMessageNative] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a

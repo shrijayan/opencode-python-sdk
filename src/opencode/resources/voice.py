@@ -19,6 +19,7 @@ from .._response import (
 )
 from .._wrappers import DataWrapper
 from .._base_client import make_request_options
+from ..types.voice_models_response import VoiceModelsResponse
 from ..types.voice_session_response import VoiceSessionResponse
 from ..types.shared_params.voice_transport_input import VoiceTransportInput
 
@@ -44,6 +45,32 @@ class VoiceResource(SyncAPIResource):
         For more information, see https://www.github.com/#with_streaming_response
         """
         return VoiceResourceWithStreamingResponse(self)
+
+    def models(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> VoiceModelsResponse:
+        """
+        List supported voice models, their transports, and whether the server has a
+        usable API key for each provider.
+        """
+        return self._get(
+            "/api/experimental/voice/models",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=DataWrapper[VoiceModelsResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[VoiceModelsResponse], DataWrapper[VoiceModelsResponse]),
+        )
 
     def session(
         self,
@@ -112,6 +139,32 @@ class AsyncVoiceResource(AsyncAPIResource):
         """
         return AsyncVoiceResourceWithStreamingResponse(self)
 
+    async def models(
+        self,
+        *,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> VoiceModelsResponse:
+        """
+        List supported voice models, their transports, and whether the server has a
+        usable API key for each provider.
+        """
+        return await self._get(
+            "/api/experimental/voice/models",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                post_parser=DataWrapper[VoiceModelsResponse]._unwrapper,
+            ),
+            cast_to=cast(Type[VoiceModelsResponse], DataWrapper[VoiceModelsResponse]),
+        )
+
     async def session(
         self,
         *,
@@ -163,6 +216,9 @@ class VoiceResourceWithRawResponse:
     def __init__(self, voice: VoiceResource) -> None:
         self._voice = voice
 
+        self.models = to_raw_response_wrapper(
+            voice.models,
+        )
         self.session = to_raw_response_wrapper(
             voice.session,
         )
@@ -172,6 +228,9 @@ class AsyncVoiceResourceWithRawResponse:
     def __init__(self, voice: AsyncVoiceResource) -> None:
         self._voice = voice
 
+        self.models = async_to_raw_response_wrapper(
+            voice.models,
+        )
         self.session = async_to_raw_response_wrapper(
             voice.session,
         )
@@ -181,6 +240,9 @@ class VoiceResourceWithStreamingResponse:
     def __init__(self, voice: VoiceResource) -> None:
         self._voice = voice
 
+        self.models = to_streamed_response_wrapper(
+            voice.models,
+        )
         self.session = to_streamed_response_wrapper(
             voice.session,
         )
@@ -190,6 +252,9 @@ class AsyncVoiceResourceWithStreamingResponse:
     def __init__(self, voice: AsyncVoiceResource) -> None:
         self._voice = voice
 
+        self.models = async_to_streamed_response_wrapper(
+            voice.models,
+        )
         self.session = async_to_streamed_response_wrapper(
             voice.session,
         )

@@ -14,20 +14,30 @@ from .config_worktree import ConfigWorktree
 from .mcp_local_config import McpLocalConfig
 from .config_lsp_server import ConfigLSPServer
 from .mcp_remote_config import McpRemoteConfig
+from .config_model_short import ConfigModelShort
 from .permission_ruleset import PermissionRuleset
 from .config_plugin_entry import ConfigPluginEntry
+from .config_identity_oidc import ConfigIdentityOidc
 from .config_reference_git import ConfigReferenceGit
 from .config_formatter_entry import ConfigFormatterEntry
 from .config_reference_local import ConfigReferenceLocal
 from .config_web_search_info import ConfigWebSearchInfo
+from .config_identity_command import ConfigIdentityCommand
+from .config_compaction_percent import ConfigCompactionPercent
 
 __all__ = [
     "ConfigInfo",
     "Compaction",
+    "CompactionBuffer",
     "CompactionKeep",
     "Enterprise",
     "Experimental",
+    "ExperimentalImageGenerate",
+    "ExperimentalImageGenerateModel",
     "ExperimentalPolicy",
+    "ExperimentalVideoGenerate",
+    "ExperimentalVideoGenerateModel",
+    "Identities",
     "Lsp",
     "Mcp",
     "McpServers",
@@ -43,6 +53,8 @@ __all__ = [
     "Watcher",
     "Websearch",
 ]
+
+CompactionBuffer: TypeAlias = Union[ConfigCompactionPercent, int]
 
 
 class CompactionKeep(BaseModel):
@@ -64,7 +76,9 @@ class CompactionKeep(BaseModel):
 class Compaction(BaseModel):
     auto: Optional[bool] = None
 
-    buffer: Optional[int] = None
+    background: Optional[bool] = None
+
+    buffer: Optional[CompactionBuffer] = None
 
     keep: Optional[CompactionKeep] = None
 
@@ -97,8 +111,56 @@ class Enterprise(BaseModel):
         __pydantic_extra__: Dict[str, object]
 
 
+class ExperimentalImageGenerateModel(BaseModel):
+    model: str
+
+    provider_id: str = FieldInfo(alias="providerID")
+
+    variant: Optional[str] = None
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
+class ExperimentalImageGenerate(BaseModel):
+    model: Union[ConfigModelShort, ExperimentalImageGenerateModel, None] = None
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
 class ExperimentalPolicy(BaseModel):
-    action: Literal["provider.use", "tool.use", "integration.use"]
+    action: Literal[
+        "provider.use",
+        "tool.use",
+        "experimental.tool.auto",
+        "experimental.permission.save",
+        "experimental.server.pair",
+        "integration.connect",
+        "integration.use",
+        "mcp.use",
+        "skill.use",
+        "plugin.use",
+        "websearch.use",
+    ]
 
     effect: Literal["allow", "deny"]
 
@@ -117,16 +179,12 @@ class ExperimentalPolicy(BaseModel):
         __pydantic_extra__: Dict[str, object]
 
 
-class Experimental(BaseModel):
-    location_idle_timeout: Union[Literal[False], str, None] = None
+class ExperimentalVideoGenerateModel(BaseModel):
+    model: str
 
-    policies: Optional[List[ExperimentalPolicy]] = None
+    provider_id: str = FieldInfo(alias="providerID")
 
-    portable_shell_scanner: Optional[bool] = None
-
-    subagent_depth: Optional[int] = None
-
-    todo: Optional[bool] = None
+    variant: Optional[str] = None
 
     if TYPE_CHECKING:
         # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
@@ -139,6 +197,103 @@ class Experimental(BaseModel):
         def __getattr__(self, attr: str) -> object: ...
     else:
         __pydantic_extra__: Dict[str, object]
+
+
+class ExperimentalVideoGenerate(BaseModel):
+    model: Union[ConfigModelShort, ExperimentalVideoGenerateModel, None] = None
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
+class Experimental(BaseModel):
+    all_flags: Optional[bool] = None
+
+    artifacts: Optional[bool] = None
+
+    browser_stream_tunnel: Optional[bool] = None
+
+    codemode_agents: Optional[bool] = None
+
+    codemode_repl: Optional[bool] = None
+
+    codemode_vm: Optional[bool] = None
+
+    compaction_jobs: Optional[bool] = None
+
+    console_watches: Optional[bool] = None
+
+    env_secrets: Optional[bool] = None
+
+    full_codemode: Optional[bool] = None
+
+    home_memory: Optional[bool] = None
+
+    identities: Optional[bool] = None
+
+    image_generate: Union[bool, ExperimentalImageGenerate, None] = None
+
+    litellm: Optional[bool] = None
+
+    location_idle_timeout: Union[Literal[False], str, None] = None
+
+    machine_relays: Union[Literal[False], List[str], None] = None
+
+    machines: Optional[bool] = None
+
+    mcp_apps: Optional[bool] = None
+
+    mcp_skills: Optional[bool] = None
+
+    media_blob: Optional[bool] = None
+
+    api_model_promotions: Optional[bool] = FieldInfo(alias="model_promotions", default=None)
+
+    api_model_speeds: Optional[bool] = FieldInfo(alias="model_speeds", default=None)
+
+    opencode_api: Optional[bool] = None
+
+    part_rows: Optional[bool] = None
+
+    policies: Optional[List[ExperimentalPolicy]] = None
+
+    portable_shell_scanner: Optional[bool] = None
+
+    project_overlay: Optional[bool] = None
+
+    rich_media: Optional[bool] = None
+
+    sqlite_fts: Optional[bool] = None
+
+    subagent_depth: Optional[int] = None
+
+    todo: Optional[bool] = None
+
+    video_generate: Union[bool, ExperimentalVideoGenerate, None] = None
+
+    if TYPE_CHECKING:
+        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
+        # value to this field, so for compatibility we avoid doing it at runtime.
+        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
+
+        # Stub to indicate that arbitrary properties are accepted.
+        # To access properties that are not valid identifiers you can use `getattr`, e.g.
+        # `getattr(obj, '$type')`
+        def __getattr__(self, attr: str) -> object: ...
+    else:
+        __pydantic_extra__: Dict[str, object]
+
+
+Identities: TypeAlias = Union[ConfigIdentityOidc, ConfigIdentityCommand]
 
 
 class Lsp(BaseModel):
@@ -260,7 +415,19 @@ Plugin: TypeAlias = Union[str, ConfigPluginEntry]
 
 
 class Policy(BaseModel):
-    action: Literal["provider.use", "tool.use", "integration.use"]
+    action: Literal[
+        "provider.use",
+        "tool.use",
+        "experimental.tool.auto",
+        "experimental.permission.save",
+        "experimental.server.pair",
+        "integration.connect",
+        "integration.use",
+        "mcp.use",
+        "skill.use",
+        "plugin.use",
+        "websearch.use",
+    ]
 
     effect: Literal["allow", "deny"]
 
@@ -325,6 +492,8 @@ Websearch: TypeAlias = Union[Literal[False], ConfigWebSearchInfo]
 class ConfigInfo(BaseModel):
     agents: Optional[Dict[str, ConfigAgent]] = None
 
+    automations: Optional[bool] = None
+
     commands: Optional[Dict[str, ConfigCommand]] = None
 
     compaction: Optional[Compaction] = None
@@ -337,6 +506,8 @@ class ConfigInfo(BaseModel):
 
     formatter: Union[bool, Dict[str, ConfigFormatterEntry], None] = None
 
+    identities: Optional[Dict[str, Identities]] = None
+
     instructions: Optional[List[str]] = None
 
     lsp: Union[bool, Dict[str, Union[Lsp, ConfigLSPServer]], None] = None
@@ -345,7 +516,7 @@ class ConfigInfo(BaseModel):
 
     media: Optional[Media] = None
 
-    model: Union[str, Model, None] = None
+    model: Union[ConfigModelShort, Model, None] = None
 
     permissions: Optional[PermissionRuleset] = None
 
@@ -364,6 +535,8 @@ class ConfigInfo(BaseModel):
     skills: Optional[List[str]] = None
 
     snapshots: Optional[bool] = None
+
+    timezone: Optional[str] = None
 
     tool_output: Optional[ToolOutput] = None
 

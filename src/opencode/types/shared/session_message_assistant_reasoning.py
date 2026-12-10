@@ -6,7 +6,7 @@ from typing_extensions import Literal
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
-from .session_message_native1 import SessionMessageNative1
+from .session_message_native import SessionMessageNative
 
 __all__ = ["SessionMessageAssistantReasoning", "Time"]
 
@@ -34,7 +34,7 @@ class SessionMessageAssistantReasoning(BaseModel):
 
     type: Literal["reasoning"]
 
-    native: Optional[SessionMessageNative1] = None
+    native: Optional[SessionMessageNative] = None
 
     time: Optional[Time] = None
 

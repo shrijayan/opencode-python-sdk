@@ -144,6 +144,88 @@ class TestFile:
             )
 
     @parametrize
+    def test_method_unwatch(self, client: Opencode) -> None:
+        file = client.file.unwatch(
+            path="path",
+        )
+        assert file is None
+
+    @parametrize
+    def test_method_unwatch_with_all_params(self, client: Opencode) -> None:
+        file = client.file.unwatch(
+            path="path",
+            location={
+                "directory": "string",
+            },
+        )
+        assert file is None
+
+    @parametrize
+    def test_raw_response_unwatch(self, client: Opencode) -> None:
+        response = client.file.with_raw_response.unwatch(
+            path="path",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        file = response.parse()
+        assert file is None
+
+    @parametrize
+    def test_streaming_response_unwatch(self, client: Opencode) -> None:
+        with client.file.with_streaming_response.unwatch(
+            path="path",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            file = response.parse()
+            assert file is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_watch(self, client: Opencode) -> None:
+        file = client.file.watch(
+            path="path",
+        )
+        assert file is None
+
+    @parametrize
+    def test_method_watch_with_all_params(self, client: Opencode) -> None:
+        file = client.file.watch(
+            path="path",
+            location={
+                "directory": "string",
+            },
+        )
+        assert file is None
+
+    @parametrize
+    def test_raw_response_watch(self, client: Opencode) -> None:
+        response = client.file.with_raw_response.watch(
+            path="path",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        file = response.parse()
+        assert file is None
+
+    @parametrize
+    def test_streaming_response_watch(self, client: Opencode) -> None:
+        with client.file.with_streaming_response.watch(
+            path="path",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            file = response.parse()
+            assert file is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
     def test_method_write(self, client: Opencode) -> None:
         file = client.file.write(
             body=b"raw file contents",
@@ -319,6 +401,88 @@ class TestAsyncFile:
             await async_client.file.with_raw_response.read(
                 path="",
             )
+
+    @parametrize
+    async def test_method_unwatch(self, async_client: AsyncOpencode) -> None:
+        file = await async_client.file.unwatch(
+            path="path",
+        )
+        assert file is None
+
+    @parametrize
+    async def test_method_unwatch_with_all_params(self, async_client: AsyncOpencode) -> None:
+        file = await async_client.file.unwatch(
+            path="path",
+            location={
+                "directory": "string",
+            },
+        )
+        assert file is None
+
+    @parametrize
+    async def test_raw_response_unwatch(self, async_client: AsyncOpencode) -> None:
+        response = await async_client.file.with_raw_response.unwatch(
+            path="path",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        file = await response.parse()
+        assert file is None
+
+    @parametrize
+    async def test_streaming_response_unwatch(self, async_client: AsyncOpencode) -> None:
+        async with async_client.file.with_streaming_response.unwatch(
+            path="path",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            file = await response.parse()
+            assert file is None
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_watch(self, async_client: AsyncOpencode) -> None:
+        file = await async_client.file.watch(
+            path="path",
+        )
+        assert file is None
+
+    @parametrize
+    async def test_method_watch_with_all_params(self, async_client: AsyncOpencode) -> None:
+        file = await async_client.file.watch(
+            path="path",
+            location={
+                "directory": "string",
+            },
+        )
+        assert file is None
+
+    @parametrize
+    async def test_raw_response_watch(self, async_client: AsyncOpencode) -> None:
+        response = await async_client.file.with_raw_response.watch(
+            path="path",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        file = await response.parse()
+        assert file is None
+
+    @parametrize
+    async def test_streaming_response_watch(self, async_client: AsyncOpencode) -> None:
+        async with async_client.file.with_streaming_response.watch(
+            path="path",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            file = await response.parse()
+            assert file is None
+
+        assert cast(Any, response.is_closed) is True
 
     @parametrize
     async def test_method_write(self, async_client: AsyncOpencode) -> None:

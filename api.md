@@ -7,14 +7,58 @@ from opencode.types import (
     AgentID,
     AgentInfo,
     AgentUpdatedEvent,
+    ArtifactCapability,
+    ArtifactContent,
+    ArtifactID,
+    ArtifactInfo,
+    ArtifactProvider,
+    ArtifactProviderID,
+    ArtifactProviderIDEncoded,
+    ArtifactTime,
+    ArtifactUpdatedEvent,
+    ArtifactVisibility,
+    AutomationAction,
+    AutomationActionCode,
+    AutomationActionInput,
+    AutomationActionPrompt,
+    AutomationActionShell,
+    AutomationCodeActionInput,
+    AutomationDuration,
+    AutomationID,
+    AutomationInfo,
+    AutomationOutcome,
+    AutomationPromptActionInput,
+    AutomationShellActionInput,
+    AutomationStatus,
+    AutomationTarget,
+    AutomationTrigger,
+    AutomationTrigger1,
+    AutomationTriggerAt,
+    AutomationTriggerCron,
+    AutomationTriggerEvent,
+    AutomationTriggerEvery,
+    BlobAudio,
+    BlobFile,
+    BlobID,
+    BlobImage,
+    BlobInfo,
+    BlobListCursor,
+    BlobListResponse,
+    BlobMetadata,
+    BlobSize,
+    BlobVideo,
     CommandInfo,
     CommandUpdatedEvent,
     ConfigAgent,
     ConfigCommand,
+    ConfigCompactionPercent,
     ConfigDirectory,
     ConfigDocument,
     ConfigEntry,
     ConfigFormatterEntry,
+    ConfigIdentityCommand,
+    ConfigIdentityOidc,
+    ConfigIdentityToken,
     ConfigInfo,
     ConfigLSPServer,
     ConfigModel,
@@ -22,6 +66,8 @@ from opencode.types import (
     ConfigModelCost,
     ConfigModelReasoning,
     ConfigModelSettings,
+    ConfigModelShort,
+    ConfigModelVariantSettings,
     ConfigPluginEntry,
     ConfigProvider,
     ConfigProviderSettings,
@@ -44,11 +90,22 @@ from opencode.types import (
     CredentialSwitchedEvent,
     CredentialUpdatedEvent,
     CredentialValue,
+    EnvSecretID,
+    EnvSecretName,
+    EnvSecretScope,
+    EnvSecretSummary,
+    EnvSecretUpdatedEvent,
     Event,
     EventID,
     EventSeq,
     EventVersion,
     EventVersion10,
+    ExperimentalJobUpdatedEvent,
+    ExperimentalMcpEventEvent,
+    ExperimentalPushUpdatedEvent,
+    ExperimentalSpaceDeletedEvent,
+    ExperimentalSpaceResyncEvent,
+    ExperimentalSpaceUpdatedEvent,
     FileDiffInfo,
     FileSystemEntry,
     FileSystemWrite,
@@ -61,9 +118,6 @@ from opencode.types import (
     FormExternalField,
     FormField,
     FormFields,
-    FormFields1,
-    FormFields2,
-    FormFields3,
     FormID,
     FormInfo,
     FormIntegerField,
@@ -76,6 +130,37 @@ from opencode.types import (
     FormStringField,
     FormValue,
     FormWhen,
+    GenerateChoiceAnswer,
+    GenerateChoiceQuestion,
+    GenerateChoiceValue,
+    GenerateDecisionAnswer,
+    GenerateDecisionFilePart,
+    GenerateDecisionJsonPart,
+    GenerateDecisionPart,
+    GenerateDecisionQuestion,
+    GenerateDecisionResult,
+    GenerateDecisionTextPart,
+    GenerateErrorAnswer,
+    GenerateFile,
+    GenerateImageAspect,
+    GenerateImageFile,
+    GenerateImageOutput,
+    GenerateImageResolution,
+    GenerateImageResult,
+    GenerateNative,
+    GeneratePredicateAnswer,
+    GeneratePredicateQuestion,
+    GenerateScoreAnswer,
+    GenerateScoreQuestion,
+    GenerateUsage,
+    GenerateVideoAspect,
+    GenerateVideoCompleted,
+    GenerateVideoError,
+    GenerateVideoErrorReason,
+    GenerateVideoID,
+    GenerateVideoJob,
+    GenerateVideoResolution,
+    GenerateVideoRunning,
     InstallationUpdateAvailableEvent,
     InstallationUpdatedEvent,
     InstructionEntryInfo,
@@ -97,16 +182,40 @@ from opencode.types import (
     IntegrationMethodID,
     IntegrationOAuthMethod,
     IntegrationUpdatedEvent,
+    JobCodeMode,
+    JobImage,
+    JobInfo,
+    JobKind,
+    JobShell,
+    JobStatus,
+    JobSubagent,
+    JobTime,
+    JobVideo,
     LocationPublicInfo,
     LocationPublicRef,
     LocationRef,
     LocationShutdownEvent,
+    MachineFileEntry,
+    MachineFileTicket,
+    MachineInfo,
+    MachineInvite,
+    MachineReach,
+    MachineRefusal,
+    MachineStatus,
+    MachineTransport,
+    MachineUpdateMode,
+    MachineUpdateResult,
+    MachineUpdateState,
+    MachineVersion,
+    McpAppCallResult,
     McpLocalConfig,
     McpOAuthConfig,
     McpProtocol,
     McpRemoteConfig,
     McpResource,
     McpResourceCatalog,
+    McpResourceContent,
+    McpResourceContentPart,
     McpResourceTemplate,
     McpResourcesChangedEvent,
     McpServer,
@@ -116,17 +225,23 @@ from opencode.types import (
     McpStatusFailed,
     McpStatusNeedsAuth,
     McpStatusPending,
+    MediaHash,
     ModelCacheFormat,
     ModelCapabilities,
     ModelCompatibility,
     ModelCost,
     ModelInfo,
     ModelMaxTokensField,
+    ModelMediaInput,
+    ModelPromotion,
     ModelReasoningField,
     ModelRef,
     ModelSettings,
+    ModelSpeed,
+    ModelType,
     ModelUpdatedEvent,
     ModelVariant,
+    ModelVariantSettings,
     ModelsDevRefreshedEvent,
     MoneyUSD,
     MoneyUSDPerMillionTokens,
@@ -150,7 +265,10 @@ from opencode.types import (
     PersistentPtyReadResult,
     PersistentPtyRemovedEvent,
     PersistentPtySnapshot,
+    PersistentPtyUpdatedEvent,
     PluginFeatures,
+    PluginGuiBundle,
+    PluginID,
     PluginInfo,
     PluginSource,
     PluginState,
@@ -170,6 +288,9 @@ from opencode.types import (
     PromptInputSkillAttachment,
     PromptMention,
     PromptSkillAttachment,
+    ProviderCache,
+    ProviderCacheTTL,
+    ProviderCacheWarming,
     ProviderCompaction,
     ProviderCompatibility,
     ProviderEncoding,
@@ -177,6 +298,7 @@ from opencode.types import (
     ProviderInfo,
     ProviderRequest,
     ProviderSettings,
+    ProviderTls,
     ProviderTransport,
     ProviderUpdatedEvent,
     Pty,
@@ -186,6 +308,15 @@ from opencode.types import (
     PtyID,
     PtyTicketConnectToken,
     PtyUpdatedEvent,
+    PushBell,
+    PushDevice,
+    PushDeviceID,
+    PushDeviceSettings,
+    PushInfo,
+    PushLevel,
+    PushPlatform,
+    PushRegistered,
+    PushSettings,
     ReferenceGitSource,
     ReferenceInfo,
     ReferenceLocalSource,
@@ -202,6 +333,25 @@ from opencode.types import (
     SessionCompactionEndedEvent,
     SessionCompactionFailedEvent,
     SessionCompactionStartedEvent,
+    SessionContextUsageBucket,
+    SessionContextUsageBucketID,
+    SessionContextUsageBucketItem,
+    SessionContextUsageCache,
+    SessionContextUsageCacheTokens,
+    SessionContextUsageInfo,
+    SessionContextUsageItemRef,
+    SessionContextUsageItemRefKind,
+    SessionContextUsageMedia,
+    SessionContextUsageMediaDim,
+    SessionContextUsagePrompt,
+    SessionContextUsagePromptPart,
+    SessionContextUsagePromptSource,
+    SessionContextUsageRawInfo,
+    SessionContextUsageRawPart,
+    SessionContextUsageRawRole,
+    SessionContextUsageRawSlot,
+    SessionContextUsageStep,
+    SessionContextUsageWindow,
     SessionCreatedEvent,
     SessionDeletedEvent,
     SessionExecutionFailedEvent,
@@ -211,7 +361,6 @@ from opencode.types import (
     SessionForkBoundary,
     SessionForkedEvent,
     SessionID,
-    SessionID1,
     SessionIdleEvent,
     SessionInboxCancelledEvent,
     SessionInboxCompaction,
@@ -248,18 +397,6 @@ from opencode.types import (
     SessionMessageLocationSwitched,
     SessionMessageModelSelected,
     SessionMessageNative,
-    SessionMessageNative1,
-    SessionMessageNative10,
-    SessionMessageNative11,
-    SessionMessageNative12,
-    SessionMessageNative2,
-    SessionMessageNative3,
-    SessionMessageNative4,
-    SessionMessageNative5,
-    SessionMessageNative6,
-    SessionMessageNative7,
-    SessionMessageNative8,
-    SessionMessageNative9,
     SessionMessageShell,
     SessionMessageSkill,
     SessionMessageSynthetic,
@@ -297,6 +434,7 @@ from opencode.types import (
     SessionStatusUpdated,
     SessionStepEndedEvent,
     SessionStepFailedEvent,
+    SessionStepFirstTokenEvent,
     SessionStepStartedEvent,
     SessionStepStreamedEvent,
     SessionStructuredError,
@@ -305,6 +443,7 @@ from opencode.types import (
     SessionTextEndedEvent,
     SessionTextStartedEvent,
     SessionToolCalledEvent,
+    SessionToolDurableEvent,
     SessionToolFailedEvent,
     SessionToolInputDeltaEvent,
     SessionToolInputEndedEvent,
@@ -327,14 +466,33 @@ from opencode.types import (
     SkillName,
     SkillUpdatedEvent,
     SnapshotID,
+    SpaceChange,
+    SpaceCursor,
+    SpaceCursor1,
+    SpaceCursor2,
+    SpaceDelta,
+    SpaceEntry,
+    SpaceEpoch,
+    SpaceKey,
+    SpaceName,
+    SpacePage,
+    SpaceRevision,
+    SpaceSnapshot,
+    SpaceValue,
     TokenUsageInfo,
     ToolContent,
     ToolFileContent,
+    ToolFreeformFormat,
     ToolTextContent,
     TuiCommandExecuteEvent,
     TuiPromptAppendEvent,
     TuiSessionSelectEvent,
     TuiToastShowEvent,
+    UsageLimitsBudget,
+    UsageLimitsBudgetModel,
+    UsageLimitsGo,
+    UsageLimitsInfo,
+    UsageLimitsMeter,
     VcsBase,
     VcsBranch,
     VcsBranchList,
@@ -342,8 +500,11 @@ from opencode.types import (
     VcsFileStatus,
     VcsInfo,
     VcsMode,
+    VcsUntracked,
+    VoiceModel,
     VoiceTransport,
     VoiceTransportInput,
+    VoiceTransportType,
     VoiceWebRTCTransport,
     VoiceWebRTCTransportInput,
     VoiceWebSocketTransport,
@@ -419,6 +580,16 @@ Methods:
 
 # Debug
 
+Types:
+
+```python
+from opencode.types import DebugHeapDumpResponse
+```
+
+Methods:
+
+- <code title="post /api/debug/heap-dump">client.debug.<a href="./src/opencode/resources/debug/debug.py">heap_dump</a>(\*\*<a href="src/opencode/types/debug_heap_dump_params.py">params</a>) -> <a href="./src/opencode/types/debug_heap_dump_response.py">DebugHeapDumpResponse</a></code>
+
 ## Location
 
 Types:
@@ -436,7 +607,7 @@ Methods:
 
 Methods:
 
-- <code title="get /api/event">client.event.<a href="./src/opencode/resources/event.py">subscribe</a>() -> <a href="./src/opencode/types/shared/event.py">Event</a></code>
+- <code title="get /api/event">client.event.<a href="./src/opencode/resources/event.py">subscribe</a>(\*\*<a href="src/opencode/types/event_subscribe_params.py">params</a>) -> <a href="./src/opencode/types/shared/event.py">Event</a></code>
 
 # Experimental
 
@@ -465,6 +636,183 @@ Methods:
 - <code title="post /api/experimental/persistent-pty/shutdown">client.experimental.persistent_pty.<a href="./src/opencode/resources/experimental/persistent_pty.py">shutdown</a>() -> None</code>
 - <code title="get /api/experimental/persistent-pty/{ptyID}/snapshot">client.experimental.persistent_pty.<a href="./src/opencode/resources/experimental/persistent_pty.py">snapshot</a>(pty_id) -> <a href="./src/opencode/types/shared/persistent_pty_snapshot.py">PersistentPtySnapshot</a></code>
 
+## Artifacts
+
+Types:
+
+```python
+from opencode.types.experimental import (
+    ArtifactCreateResponse,
+    ArtifactUpdateResponse,
+    ArtifactListResponse,
+    ArtifactGetResponse,
+    ArtifactProvidersResponse,
+)
+```
+
+Methods:
+
+- <code title="post /api/experimental/artifacts">client.experimental.artifacts.<a href="./src/opencode/resources/experimental/artifacts.py">create</a>(\*\*<a href="src/opencode/types/experimental/artifact_create_params.py">params</a>) -> <a href="./src/opencode/types/experimental/artifact_create_response.py">ArtifactCreateResponse</a></code>
+- <code title="patch /api/experimental/artifacts/{artifactID}">client.experimental.artifacts.<a href="./src/opencode/resources/experimental/artifacts.py">update</a>(artifact_id, \*\*<a href="src/opencode/types/experimental/artifact_update_params.py">params</a>) -> <a href="./src/opencode/types/experimental/artifact_update_response.py">ArtifactUpdateResponse</a></code>
+- <code title="get /api/experimental/artifacts">client.experimental.artifacts.<a href="./src/opencode/resources/experimental/artifacts.py">list</a>(\*\*<a href="src/opencode/types/experimental/artifact_list_params.py">params</a>) -> <a href="./src/opencode/types/experimental/artifact_list_response.py">ArtifactListResponse</a></code>
+- <code title="delete /api/experimental/artifacts/{artifactID}">client.experimental.artifacts.<a href="./src/opencode/resources/experimental/artifacts.py">delete</a>(artifact_id, \*\*<a href="src/opencode/types/experimental/artifact_delete_params.py">params</a>) -> None</code>
+- <code title="get /api/experimental/artifacts/{artifactID}">client.experimental.artifacts.<a href="./src/opencode/resources/experimental/artifacts.py">get</a>(artifact_id, \*\*<a href="src/opencode/types/experimental/artifact_get_params.py">params</a>) -> <a href="./src/opencode/types/experimental/artifact_get_response.py">ArtifactGetResponse</a></code>
+- <code title="get /api/experimental/artifacts/providers">client.experimental.artifacts.<a href="./src/opencode/resources/experimental/artifacts.py">providers</a>(\*\*<a href="src/opencode/types/experimental/artifact_providers_params.py">params</a>) -> <a href="./src/opencode/types/experimental/artifact_providers_response.py">ArtifactProvidersResponse</a></code>
+- <code title="get /api/experimental/artifacts/{artifactID}/view/{path}">client.experimental.artifacts.<a href="./src/opencode/resources/experimental/artifacts.py">view</a>(path, \*, artifact_id, \*\*<a href="src/opencode/types/experimental/artifact_view_params.py">params</a>) -> None</code>
+
+## Automation
+
+Types:
+
+```python
+from opencode.types.experimental import AutomationListResponse
+```
+
+Methods:
+
+- <code title="post /api/experimental/automation">client.experimental.automation.<a href="./src/opencode/resources/experimental/automation.py">create</a>(\*\*<a href="src/opencode/types/experimental/automation_create_params.py">params</a>) -> <a href="./src/opencode/types/shared/automation_info.py">AutomationInfo</a></code>
+- <code title="get /api/experimental/automation">client.experimental.automation.<a href="./src/opencode/resources/experimental/automation.py">list</a>(\*\*<a href="src/opencode/types/experimental/automation_list_params.py">params</a>) -> <a href="./src/opencode/types/experimental/automation_list_response.py">AutomationListResponse</a></code>
+- <code title="delete /api/experimental/automation/{automationID}">client.experimental.automation.<a href="./src/opencode/resources/experimental/automation.py">delete</a>(automation_id) -> None</code>
+- <code title="get /api/experimental/automation/{automationID}">client.experimental.automation.<a href="./src/opencode/resources/experimental/automation.py">get</a>(automation_id) -> <a href="./src/opencode/types/shared/automation_info.py">AutomationInfo</a></code>
+- <code title="post /api/experimental/automation/{automationID}/pause">client.experimental.automation.<a href="./src/opencode/resources/experimental/automation.py">pause</a>(automation_id) -> <a href="./src/opencode/types/shared/automation_info.py">AutomationInfo</a></code>
+- <code title="post /api/experimental/automation/{automationID}/resume">client.experimental.automation.<a href="./src/opencode/resources/experimental/automation.py">resume</a>(automation_id) -> <a href="./src/opencode/types/shared/automation_info.py">AutomationInfo</a></code>
+- <code title="post /api/experimental/automation/{automationID}/run">client.experimental.automation.<a href="./src/opencode/resources/experimental/automation.py">run</a>(automation_id) -> <a href="./src/opencode/types/shared/automation_info.py">AutomationInfo</a></code>
+
+## Blob
+
+Methods:
+
+- <code title="post /api/experimental/blob">client.experimental.blob.<a href="./src/opencode/resources/experimental/blob.py">create</a>(\*\*<a href="src/opencode/types/experimental/blob_create_params.py">params</a>) -> <a href="./src/opencode/types/shared/blob_info.py">BlobInfo</a></code>
+- <code title="patch /api/experimental/blob/{blobID}">client.experimental.blob.<a href="./src/opencode/resources/experimental/blob.py">update</a>(blob_id, \*\*<a href="src/opencode/types/experimental/blob_update_params.py">params</a>) -> <a href="./src/opencode/types/shared/blob_info.py">BlobInfo</a></code>
+- <code title="get /api/experimental/blob">client.experimental.blob.<a href="./src/opencode/resources/experimental/blob.py">list</a>(\*\*<a href="src/opencode/types/experimental/blob_list_params.py">params</a>) -> <a href="./src/opencode/types/shared/blob_info.py">BlobInfo</a></code>
+- <code title="get /api/experimental/blob/{blobID}/content">client.experimental.blob.<a href="./src/opencode/resources/experimental/blob.py">content</a>(blob_id) -> None</code>
+- <code title="get /api/experimental/blob/{blobID}">client.experimental.blob.<a href="./src/opencode/resources/experimental/blob.py">get</a>(blob_id) -> <a href="./src/opencode/types/shared/blob_info.py">BlobInfo</a></code>
+- <code title="delete /api/experimental/blob/{blobID}">client.experimental.blob.<a href="./src/opencode/resources/experimental/blob.py">remove</a>(blob_id) -> None</code>
+
+## Browser
+
+Types:
+
+```python
+from opencode.types.experimental import BrowserTunnelResponse
+```
+
+Methods:
+
+- <code title="get /api/experimental/browser/tunnel">client.experimental.browser.<a href="./src/opencode/resources/experimental/browser.py">tunnel</a>() -> <a href="./src/opencode/types/experimental/browser_tunnel_response.py">BrowserTunnelResponse</a></code>
+
+## Job
+
+Types:
+
+```python
+from opencode.types.experimental import JobListResponse
+```
+
+Methods:
+
+- <code title="get /api/experimental/job">client.experimental.job.<a href="./src/opencode/resources/experimental/job.py">list</a>(\*\*<a href="src/opencode/types/experimental/job_list_params.py">params</a>) -> <a href="./src/opencode/types/experimental/job_list_response.py">JobListResponse</a></code>
+- <code title="post /api/experimental/job/{id}/cancel">client.experimental.job.<a href="./src/opencode/resources/experimental/job.py">cancel</a>(id) -> None</code>
+
+## Machine
+
+Types:
+
+```python
+from opencode.types.experimental import MachineListResponse
+```
+
+Methods:
+
+- <code title="post /api/experimental/machine/{name}/update">client.experimental.machine.<a href="./src/opencode/resources/experimental/machine/machine.py">update</a>(name, \*\*<a href="src/opencode/types/experimental/machine_update_params.py">params</a>) -> <a href="./src/opencode/types/shared/machine_update_result.py">MachineUpdateResult</a></code>
+- <code title="get /api/experimental/machine">client.experimental.machine.<a href="./src/opencode/resources/experimental/machine/machine.py">list</a>() -> <a href="./src/opencode/types/experimental/machine_list_response.py">MachineListResponse</a></code>
+- <code title="post /api/experimental/machine">client.experimental.machine.<a href="./src/opencode/resources/experimental/machine/machine.py">add</a>(\*\*<a href="src/opencode/types/experimental/machine_add_params.py">params</a>) -> <a href="./src/opencode/types/shared/machine_invite.py">MachineInvite</a></code>
+- <code title="delete /api/experimental/machine/{name}">client.experimental.machine.<a href="./src/opencode/resources/experimental/machine/machine.py">remove</a>(name) -> None</code>
+
+### File
+
+Types:
+
+```python
+from opencode.types.experimental.machine import FileListResponse
+```
+
+Methods:
+
+- <code title="get /api/experimental/machine/file/list">client.experimental.machine.file.<a href="./src/opencode/resources/experimental/machine/file.py">list</a>(\*\*<a href="src/opencode/types/experimental/machine/file_list_params.py">params</a>) -> <a href="./src/opencode/types/experimental/machine/file_list_response.py">FileListResponse</a></code>
+- <code title="get /api/experimental/machine/file/read">client.experimental.machine.file.<a href="./src/opencode/resources/experimental/machine/file.py">read</a>(\*\*<a href="src/opencode/types/experimental/machine/file_read_params.py">params</a>) -> None</code>
+- <code title="post /api/experimental/machine/file/ticket">client.experimental.machine.file.<a href="./src/opencode/resources/experimental/machine/file.py">ticket</a>(\*\*<a href="src/opencode/types/experimental/machine/file_ticket_params.py">params</a>) -> <a href="./src/opencode/types/shared/machine_file_ticket.py">MachineFileTicket</a></code>
+
+## Media
+
+Methods:
+
+- <code title="get /api/experimental/media/{hash}">client.experimental.media.<a href="./src/opencode/resources/experimental/media.py">get</a>(hash) -> None</code>
+
+## Push
+
+Methods:
+
+- <code title="get /api/experimental/push">client.experimental.push.<a href="./src/opencode/resources/experimental/push/push.py">get</a>() -> <a href="./src/opencode/types/shared/push_info.py">PushInfo</a></code>
+
+### Device
+
+Methods:
+
+- <code title="patch /api/experimental/push/device/{deviceID}">client.experimental.push.device.<a href="./src/opencode/resources/experimental/push/device/device.py">update</a>(device_id, \*\*<a href="src/opencode/types/experimental/push/device_update_params.py">params</a>) -> <a href="./src/opencode/types/shared/push_device.py">PushDevice</a></code>
+- <code title="put /api/experimental/push/device/{deviceID}">client.experimental.push.device.<a href="./src/opencode/resources/experimental/push/device/device.py">register</a>(device_id, \*\*<a href="src/opencode/types/experimental/push/device_register_params.py">params</a>) -> <a href="./src/opencode/types/shared/push_registered.py">PushRegistered</a></code>
+- <code title="delete /api/experimental/push/device/{deviceID}">client.experimental.push.device.<a href="./src/opencode/resources/experimental/push/device/device.py">remove</a>(device_id) -> None</code>
+
+#### Session
+
+Methods:
+
+- <code title="delete /api/experimental/push/device/{deviceID}/session/{sessionID}">client.experimental.push.device.session.<a href="./src/opencode/resources/experimental/push/device/session.py">remove</a>(session_id, \*, device_id) -> None</code>
+- <code title="put /api/experimental/push/device/{deviceID}/session/{sessionID}">client.experimental.push.device.session.<a href="./src/opencode/resources/experimental/push/device/session.py">set</a>(session_id, \*, device_id, \*\*<a href="src/opencode/types/experimental/push/device/session_set_params.py">params</a>) -> <a href="./src/opencode/types/shared/push_bell.py">PushBell</a></code>
+
+### Session
+
+Methods:
+
+- <code title="delete /api/experimental/push/session/{sessionID}">client.experimental.push.session.<a href="./src/opencode/resources/experimental/push/session.py">remove</a>(session_id) -> None</code>
+- <code title="put /api/experimental/push/session/{sessionID}">client.experimental.push.session.<a href="./src/opencode/resources/experimental/push/session.py">set</a>(session_id, \*\*<a href="src/opencode/types/experimental/push/session_set_params.py">params</a>) -> <a href="./src/opencode/types/shared/push_bell.py">PushBell</a></code>
+
+### Settings
+
+Methods:
+
+- <code title="put /api/experimental/push/settings">client.experimental.push.settings.<a href="./src/opencode/resources/experimental/push/settings.py">set</a>(\*\*<a href="src/opencode/types/experimental/push/setting_set_params.py">params</a>) -> <a href="./src/opencode/types/shared/push_settings.py">PushSettings</a></code>
+
+## Secret
+
+Types:
+
+```python
+from opencode.types.experimental import SecretListResponse
+```
+
+Methods:
+
+- <code title="get /api/experimental/secret">client.experimental.secret.<a href="./src/opencode/resources/experimental/secret.py">list</a>(\*\*<a href="src/opencode/types/experimental/secret_list_params.py">params</a>) -> <a href="./src/opencode/types/experimental/secret_list_response.py">SecretListResponse</a></code>
+- <code title="delete /api/experimental/secret">client.experimental.secret.<a href="./src/opencode/resources/experimental/secret.py">remove</a>(\*\*<a href="src/opencode/types/experimental/secret_remove_params.py">params</a>) -> None</code>
+- <code title="put /api/experimental/secret">client.experimental.secret.<a href="./src/opencode/resources/experimental/secret.py">set</a>(\*\*<a href="src/opencode/types/experimental/secret_set_params.py">params</a>) -> <a href="./src/opencode/types/shared/env_secret_summary.py">EnvSecretSummary</a></code>
+
+## Space
+
+Types:
+
+```python
+from opencode.types.experimental import SpaceSyncResponse, SpaceWriteResponse
+```
+
+Methods:
+
+- <code title="post /api/experimental/space/reset">client.experimental.space.<a href="./src/opencode/resources/experimental/space.py">reset</a>() -> None</code>
+- <code title="post /api/experimental/space/subscribe">client.experimental.space.<a href="./src/opencode/resources/experimental/space.py">subscribe</a>(\*\*<a href="src/opencode/types/experimental/space_subscribe_params.py">params</a>) -> None</code>
+- <code title="post /api/experimental/space/sync">client.experimental.space.<a href="./src/opencode/resources/experimental/space.py">sync</a>(\*\*<a href="src/opencode/types/experimental/space_sync_params.py">params</a>) -> <a href="./src/opencode/types/experimental/space_sync_response.py">SpaceSyncResponse</a></code>
+- <code title="post /api/experimental/space/unsubscribe">client.experimental.space.<a href="./src/opencode/resources/experimental/space.py">unsubscribe</a>(\*\*<a href="src/opencode/types/experimental/space_unsubscribe_params.py">params</a>) -> None</code>
+- <code title="post /api/experimental/space/write">client.experimental.space.<a href="./src/opencode/resources/experimental/space.py">write</a>(\*\*<a href="src/opencode/types/experimental/space_write_params.py">params</a>) -> <a href="./src/opencode/types/experimental/space_write_response.py">SpaceWriteResponse</a></code>
+
 # File
 
 Types:
@@ -478,6 +826,8 @@ Methods:
 - <code title="get /api/fs/list">client.file.<a href="./src/opencode/resources/file.py">list</a>(\*\*<a href="src/opencode/types/file_list_params.py">params</a>) -> <a href="./src/opencode/types/file_list_response.py">FileListResponse</a></code>
 - <code title="get /api/fs/find">client.file.<a href="./src/opencode/resources/file.py">find</a>(\*\*<a href="src/opencode/types/file_find_params.py">params</a>) -> <a href="./src/opencode/types/file_find_response.py">FileFindResponse</a></code>
 - <code title="get /api/fs/read/{path}">client.file.<a href="./src/opencode/resources/file.py">read</a>(path, \*\*<a href="src/opencode/types/file_read_params.py">params</a>) -> None</code>
+- <code title="delete /api/experimental/fs/watch">client.file.<a href="./src/opencode/resources/file.py">unwatch</a>(\*\*<a href="src/opencode/types/file_unwatch_params.py">params</a>) -> None</code>
+- <code title="post /api/experimental/fs/watch">client.file.<a href="./src/opencode/resources/file.py">watch</a>(\*\*<a href="src/opencode/types/file_watch_params.py">params</a>) -> None</code>
 - <code title="post /api/experimental/fs/write">client.file.<a href="./src/opencode/resources/file.py">write</a>(\*\*<a href="src/opencode/types/file_write_params.py">params</a>) -> <a href="./src/opencode/types/file_write_response.py">FileWriteResponse</a></code>
 
 # Form
@@ -502,7 +852,16 @@ from opencode.types import GenerateTextResponse
 
 Methods:
 
-- <code title="post /api/experimental/generate">client.generate.<a href="./src/opencode/resources/generate.py">text</a>(\*\*<a href="src/opencode/types/generate_text_params.py">params</a>) -> <a href="./src/opencode/types/generate_text_response.py">GenerateTextResponse</a></code>
+- <code title="post /api/experimental/generate/decisions">client.generate.<a href="./src/opencode/resources/generate/generate.py">decisions</a>(\*\*<a href="src/opencode/types/generate_decisions_params.py">params</a>) -> <a href="./src/opencode/types/shared/generate_decision_result.py">GenerateDecisionResult</a></code>
+- <code title="post /api/experimental/generate/image">client.generate.<a href="./src/opencode/resources/generate/generate.py">image</a>(\*\*<a href="src/opencode/types/generate_image_params.py">params</a>) -> <a href="./src/opencode/types/shared/generate_image_result.py">GenerateImageResult</a></code>
+- <code title="post /api/experimental/generate/text">client.generate.<a href="./src/opencode/resources/generate/generate.py">text</a>(\*\*<a href="src/opencode/types/generate_text_params.py">params</a>) -> <a href="./src/opencode/types/generate_text_response.py">GenerateTextResponse</a></code>
+
+## Video
+
+Methods:
+
+- <code title="post /api/experimental/generate/video">client.generate.video.<a href="./src/opencode/resources/generate/video.py">create</a>(\*\*<a href="src/opencode/types/generate/video_create_params.py">params</a>) -> <a href="./src/opencode/types/shared/generate_video_running.py">GenerateVideoRunning</a></code>
+- <code title="get /api/experimental/generate/video/{id}">client.generate.video.<a href="./src/opencode/resources/generate/video.py">get</a>(id) -> <a href="./src/opencode/types/shared/generate_video_job.py">GenerateVideoJob</a></code>
 
 # Integration
 
@@ -594,6 +953,31 @@ Methods:
 
 - <code title="get /api/mcp/resource">client.mcp.resource.<a href="./src/opencode/resources/mcp/resource.py">catalog</a>(\*\*<a href="src/opencode/types/mcp/resource_catalog_params.py">params</a>) -> <a href="./src/opencode/types/mcp/resource_catalog_response.py">ResourceCatalogResponse</a></code>
 
+## Client
+
+Types:
+
+```python
+from opencode.types.mcp import ClientTokenResponse
+```
+
+Methods:
+
+- <code title="post /api/experimental/client-mcp/token">client.mcp.client.<a href="./src/opencode/resources/mcp/client.py">token</a>(\*\*<a href="src/opencode/types/mcp/client_token_params.py">params</a>) -> <a href="./src/opencode/types/mcp/client_token_response.py">ClientTokenResponse</a></code>
+
+## App
+
+Types:
+
+```python
+from opencode.types.mcp import AppCallResponse, AppResourceResponse
+```
+
+Methods:
+
+- <code title="post /api/experimental/mcp/{server}/app/call">client.mcp.app.<a href="./src/opencode/resources/mcp/app.py">call</a>(server, \*\*<a href="src/opencode/types/mcp/app_call_params.py">params</a>) -> <a href="./src/opencode/types/mcp/app_call_response.py">AppCallResponse</a></code>
+- <code title="post /api/experimental/mcp/{server}/app/resource">client.mcp.app.<a href="./src/opencode/resources/mcp/app.py">resource</a>(server, \*\*<a href="src/opencode/types/mcp/app_resource_params.py">params</a>) -> <a href="./src/opencode/types/mcp/app_resource_response.py">AppResourceResponse</a></code>
+
 # Message
 
 Methods:
@@ -673,7 +1057,7 @@ Methods:
 Types:
 
 ```python
-from opencode.types import PluginListResponse, PluginCheckResponse
+from opencode.types import PluginListResponse, PluginCheckResponse, PluginGuiResponse
 ```
 
 Methods:
@@ -681,6 +1065,7 @@ Methods:
 - <code title="post /api/plugin/update">client.plugin.<a href="./src/opencode/resources/plugin.py">update</a>(\*\*<a href="src/opencode/types/plugin_update_params.py">params</a>) -> None</code>
 - <code title="get /api/plugin">client.plugin.<a href="./src/opencode/resources/plugin.py">list</a>(\*\*<a href="src/opencode/types/plugin_list_params.py">params</a>) -> <a href="./src/opencode/types/plugin_list_response.py">PluginListResponse</a></code>
 - <code title="post /api/plugin/check">client.plugin.<a href="./src/opencode/resources/plugin.py">check</a>(\*\*<a href="src/opencode/types/plugin_check_params.py">params</a>) -> <a href="./src/opencode/types/plugin_check_response.py">PluginCheckResponse</a></code>
+- <code title="get /api/plugin/gui">client.plugin.<a href="./src/opencode/resources/plugin.py">gui</a>(\*\*<a href="src/opencode/types/plugin_gui_params.py">params</a>) -> <a href="./src/opencode/types/plugin_gui_response.py">PluginGuiResponse</a></code>
 
 # Project
 
@@ -780,6 +1165,8 @@ Methods:
 - <code title="post /api/session/{sessionID}/command">client.session.<a href="./src/opencode/resources/session/session.py">command</a>(session_id, \*\*<a href="src/opencode/types/session_command_params.py">params</a>) -> None</code>
 - <code title="post /api/session/{sessionID}/compact">client.session.<a href="./src/opencode/resources/session/session.py">compact</a>(session_id, \*\*<a href="src/opencode/types/session_compact_params.py">params</a>) -> <a href="./src/opencode/types/shared/session_inbox_compaction.py">SessionInboxCompaction</a></code>
 - <code title="get /api/session/{sessionID}/context">client.session.<a href="./src/opencode/resources/session/session.py">context</a>(session_id) -> <a href="./src/opencode/types/session_context_response.py">SessionContextResponse</a></code>
+- <code title="get /api/experimental/session/{sessionID}/context/raw">client.session.<a href="./src/opencode/resources/session/session.py">context_raw</a>(session_id, \*\*<a href="src/opencode/types/session_context_raw_params.py">params</a>) -> <a href="./src/opencode/types/shared/session_context_usage_raw_info.py">SessionContextUsageRawInfo</a></code>
+- <code title="get /api/experimental/session/{sessionID}/context/usage">client.session.<a href="./src/opencode/resources/session/session.py">context_usage</a>(session_id, \*\*<a href="src/opencode/types/session_context_usage_params.py">params</a>) -> <a href="./src/opencode/types/shared/session_context_usage_info.py">SessionContextUsageInfo</a></code>
 - <code title="get /api/session/{sessionID}/diff">client.session.<a href="./src/opencode/resources/session/session.py">diff</a>(session_id, \*\*<a href="src/opencode/types/session_diff_params.py">params</a>) -> <a href="./src/opencode/types/session_diff_response.py">SessionDiffResponse</a></code>
 - <code title="put /api/session/{sessionID}/environment">client.session.<a href="./src/opencode/resources/session/session.py">environment</a>(session_id, \*\*<a href="src/opencode/types/session_environment_params.py">params</a>) -> None</code>
 - <code title="get /api/experimental/session/{sessionID}/export">client.session.<a href="./src/opencode/resources/session/session.py">export</a>(session_id, \*\*<a href="src/opencode/types/session_export_params.py">params</a>) -> <a href="./src/opencode/types/shared/session_transfer_data.py">SessionTransferData</a></code>
@@ -888,6 +1275,7 @@ from opencode.types import SkillListResponse
 Methods:
 
 - <code title="get /api/skill">client.skill.<a href="./src/opencode/resources/skill.py">list</a>(\*\*<a href="src/opencode/types/skill_list_params.py">params</a>) -> <a href="./src/opencode/types/skill_list_response.py">SkillListResponse</a></code>
+- <code title="get /api/experimental/skill/{skillID}/file/{path}">client.skill.<a href="./src/opencode/resources/skill.py">file</a>(path, \*, skill_id, \*\*<a href="src/opencode/types/skill_file_params.py">params</a>) -> None</code>
 
 # Vcs
 
@@ -922,11 +1310,12 @@ Methods:
 Types:
 
 ```python
-from opencode.types import VoiceSessionResponse
+from opencode.types import VoiceModelsResponse, VoiceSessionResponse
 ```
 
 Methods:
 
+- <code title="get /api/experimental/voice/models">client.voice.<a href="./src/opencode/resources/voice.py">models</a>() -> <a href="./src/opencode/types/voice_models_response.py">VoiceModelsResponse</a></code>
 - <code title="post /api/experimental/voice/session">client.voice.<a href="./src/opencode/resources/voice.py">session</a>(\*\*<a href="src/opencode/types/voice_session_params.py">params</a>) -> <a href="./src/opencode/types/voice_session_response.py">VoiceSessionResponse</a></code>
 
 # Websearch
@@ -950,3 +1339,27 @@ Methods:
 - <code title="get /api/worktree">client.worktree.<a href="./src/opencode/resources/worktree.py">list</a>(\*\*<a href="src/opencode/types/worktree_list_params.py">params</a>) -> <a href="./src/opencode/types/shared/worktree_list.py">WorktreeList</a></code>
 - <code title="post /api/worktree/refresh">client.worktree.<a href="./src/opencode/resources/worktree.py">refresh</a>(\*\*<a href="src/opencode/types/worktree_refresh_params.py">params</a>) -> None</code>
 - <code title="delete /api/worktree">client.worktree.<a href="./src/opencode/resources/worktree.py">remove</a>(\*\*<a href="src/opencode/types/worktree_remove_params.py">params</a>) -> None</code>
+
+# Flag
+
+Types:
+
+```python
+from opencode.types import FlagGetResponse
+```
+
+Methods:
+
+- <code title="get /api/experimental/flag">client.flag.<a href="./src/opencode/resources/flag.py">get</a>(\*\*<a href="src/opencode/types/flag_get_params.py">params</a>) -> <a href="./src/opencode/types/flag_get_response.py">FlagGetResponse</a></code>
+
+# Usage
+
+Types:
+
+```python
+from opencode.types import UsageLimitsResponse
+```
+
+Methods:
+
+- <code title="get /api/experimental/usage/limits">client.usage.<a href="./src/opencode/resources/usage.py">limits</a>(\*\*<a href="src/opencode/types/usage_limits_params.py">params</a>) -> <a href="./src/opencode/types/usage_limits_response.py">UsageLimitsResponse</a></code>

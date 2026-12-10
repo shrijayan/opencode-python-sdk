@@ -10,7 +10,7 @@ from .model_ref import ModelRef
 from .money_usd import MoneyUSD
 from .token_usage_info import TokenUsageInfo
 from .session_message_id import SessionMessageID
-from .session_message_native4 import SessionMessageNative4
+from .session_message_native import SessionMessageNative
 
 __all__ = ["SessionMessageCompactionCompleted", "Time"]
 
@@ -50,7 +50,7 @@ class SessionMessageCompactionCompleted(BaseModel):
 
     model: Optional[ModelRef] = None
 
-    native: Optional[SessionMessageNative4] = None
+    native: Optional[SessionMessageNative] = None
 
     tokens: Optional[TokenUsageInfo] = None
 

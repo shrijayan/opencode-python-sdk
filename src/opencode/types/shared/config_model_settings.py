@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Dict, Optional
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .provider_cache import ProviderCache
 from .provider_encoding import ProviderEncoding
 from .provider_compaction import ProviderCompaction
 
@@ -12,6 +13,8 @@ __all__ = ["ConfigModelSettings"]
 
 
 class ConfigModelSettings(BaseModel):
+    cache: Optional[ProviderCache] = None
+
     compaction: Optional[ProviderCompaction] = None
 
     encoding: Optional[ProviderEncoding] = None

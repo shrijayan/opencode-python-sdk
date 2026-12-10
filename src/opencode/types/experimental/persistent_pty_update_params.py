@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Dict, Union
+from typing import Dict, Union, Optional
 from typing_extensions import Required, Annotated, TypeAlias, TypedDict
 
 from ..._utils import PropertyInfo
@@ -11,9 +11,11 @@ __all__ = ["PersistentPtyUpdateParams", "Size"]
 
 
 class PersistentPtyUpdateParams(TypedDict, total=False):
-    size: Required[Size]
-
     attachment_id: Annotated[str, PropertyInfo(alias="attachmentID")]
+
+    size: Size
+
+    title: Optional[str]
 
 
 class SizeTyped(TypedDict, total=False):

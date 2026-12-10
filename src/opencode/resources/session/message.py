@@ -58,7 +58,7 @@ class MessageResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionMessageInfo:
         """
-        Retrieve one projected message owned by the Session.
+        Retrieve one message of the session by ID.
 
         Args:
           extra_headers: Send extra headers
@@ -121,7 +121,7 @@ class AsyncMessageResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> SessionMessageInfo:
         """
-        Retrieve one projected message owned by the Session.
+        Retrieve one message of the session by ID.
 
         Args:
           extra_headers: Send extra headers

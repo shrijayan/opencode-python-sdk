@@ -6,6 +6,8 @@ from typing_extensions import Literal
 from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
+from .provider_tls import ProviderTls
+from .provider_cache import ProviderCache
 from .provider_encoding import ProviderEncoding
 from .provider_transport import ProviderTransport
 from .provider_compaction import ProviderCompaction
@@ -14,6 +16,8 @@ __all__ = ["ProviderSettings"]
 
 
 class ProviderSettings(BaseModel):
+    cache: Optional[ProviderCache] = None
+
     chunk_timeout: Union[Literal[False], float, None] = FieldInfo(alias="chunkTimeout", default=None)
 
     compaction: Optional[ProviderCompaction] = None
@@ -23,6 +27,8 @@ class ProviderSettings(BaseModel):
     header_timeout: Union[Literal[False], float, None] = FieldInfo(alias="headerTimeout", default=None)
 
     timeout: Union[Literal[False], float, None] = None
+
+    tls: Optional[ProviderTls] = None
 
     transport: Optional[ProviderTransport] = None
 
