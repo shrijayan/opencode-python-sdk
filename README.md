@@ -13,8 +13,8 @@ Typed Python client for the [OpenCode](https://github.com/anomalyco/opencode) 2.
 > If the OpenCode maintainers want to take it over, we are happy to transfer this repository and the `opencode-python-sdk`
 > name on PyPI. Open an issue and we will hand it over.
 
-- **Complete.** All 142 operations of the OpenCode 2.1 API, sync and async, with typed models for every request,
-  response and event (96 event types).
+- **Complete.** All 207 operations of the OpenCode 2.5 API, sync and async, with typed models for every request,
+  response and event (107 event types).
 - **Generated from the source of truth.** The contract is exported from the same Effect `HttpApi` the official
   TypeScript client is built from, so method names and request shapes match it exactly.
 - **Safe to run in production.** Retries only when a request cannot have changed server state, bounded backoff that
@@ -421,7 +421,7 @@ running:
 ```python
 from opencode import Opencode, service
 
-with Opencode.from_service(version="2.1.2") as client:  # replaces a service running another version
+with Opencode.from_service(version="2.5.1") as client:  # replaces a service running another version
     print(client.server.info().version)
 
 endpoint = service.discover()  # an Endpoint, or None; never starts anything
@@ -512,7 +512,8 @@ print(opencode.API_VERSION)  # the OpenCode server version it was generated from
 
 | `opencode-python-sdk` (this package) | OpenCode server |
 | --- | --- |
-| 0.1.x | 2.1.x |
+| 0.3.x | 2.5.x |
+| 0.1.x, 0.2.x | 2.1.x |
 
 `opencode.API_VERSION` is the server version the client was generated from. The package follows semantic
 versioning and releases automatically on every merge to `main`; until 1.0, minor versions may contain breaking
