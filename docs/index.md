@@ -86,7 +86,7 @@ pip install opencode-python-sdk
 
 ### Complete
 
-Every operation of the OpenCode 2.1 API, on `Opencode` and `AsyncOpencode`, with 96 typed event classes.
+Every operation of the OpenCode 2.5 API, on `Opencode` and `AsyncOpencode`, with 107 typed event classes.
 </div>
 <div markdown>
 <span class="oc-num">02</span>

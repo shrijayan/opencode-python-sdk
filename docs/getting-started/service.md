@@ -7,7 +7,7 @@ and password. `Opencode.from_service()` connects to it, starting it first if it 
 ```python
 from opencode import Opencode
 
-with Opencode.from_service(version="2.1.2") as client:  # (1)!
+with Opencode.from_service(version="2.5.1") as client:  # (1)!
     print(client.server.info().version)
 ```
 

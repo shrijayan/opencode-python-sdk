@@ -12,10 +12,11 @@ entry; the common ones also have a guide. CI fails if a group on the client is m
 | `client.credential` | Manage provider credentials | - | [`CredentialResource`](../reference/resources.md#opencode.resources.credential.CredentialResource) |
 | `client.debug` | Inspect loaded locations | - | [`DebugResource`](../reference/resources.md#opencode.resources.debug.DebugResource) |
 | `client.event` | Subscribe to server events | [Guide](events.md) | [`EventResource`](../reference/resources.md#opencode.resources.event.EventResource) |
-| `client.experimental` | Experimental endpoints, such as persistent terminals | - | [`ExperimentalResource`](../reference/resources.md#opencode.resources.experimental.ExperimentalResource) |
+| `client.experimental` | Experimental endpoints: persistent terminals, artifacts, automations, blobs, jobs, machines, push notifications, secrets, spaces | - | [`ExperimentalResource`](../reference/resources.md#opencode.resources.experimental.ExperimentalResource) |
 | `client.file` | Read, list, find and write files | - | [`FileResource`](../reference/resources.md#opencode.resources.file.FileResource) |
+| `client.flag` | Feature flags | - | [`FlagResource`](../reference/resources.md#opencode.resources.flag.FlagResource) |
 | `client.form` | List pending forms | - | [`FormResource`](../reference/resources.md#opencode.resources.form.FormResource) |
-| `client.generate` | One-off text generation | - | [`GenerateResource`](../reference/resources.md#opencode.resources.generate.GenerateResource) |
+| `client.generate` | One-off text, decisions, images and videos | - | [`GenerateResource`](../reference/resources.md#opencode.resources.generate.GenerateResource) |
 | `client.integration` | Connect and manage integrations | - | [`IntegrationResource`](../reference/resources.md#opencode.resources.integration.IntegrationResource) |
 | `client.location` | Project locations the server knows | - | [`LocationResource`](../reference/resources.md#opencode.resources.location.LocationResource) |
 | `client.mcp` | MCP servers and their resources | - | [`McpResource`](../reference/resources.md#opencode.resources.mcp.McpResource) |
@@ -33,6 +34,7 @@ entry; the common ones also have a guide. CI fails if a group on the client is m
 | `client.session` | Sessions, prompts and their sub-resources; `run` for one-call prompts | [Guide](sessions.md), [headless](headless.md) | [`SessionResource`](../reference/resources.md#opencode.resources.session.SessionResource) |
 | `client.shell` | Shells | - | [`ShellResource`](../reference/resources.md#opencode.resources.shell.ShellResource) |
 | `client.skill` | Skills | - | [`SkillResource`](../reference/resources.md#opencode.resources.skill.SkillResource) |
+| `client.usage` | Usage limits | - | [`UsageResource`](../reference/resources.md#opencode.resources.usage.UsageResource) |
 | `client.vcs` | Version control status and branches | - | [`VcsResource`](../reference/resources.md#opencode.resources.vcs.VcsResource) |
 | `client.voice` | Voice input | - | [`VoiceResource`](../reference/resources.md#opencode.resources.voice.VoiceResource) |
 | `client.websearch` | Web search | - | [`WebsearchResource`](../reference/resources.md#opencode.resources.websearch.WebsearchResource) |
