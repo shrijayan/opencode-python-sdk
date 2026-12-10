@@ -67,9 +67,35 @@ API.
 
 ## Updating to a new OpenCode version
 
-The `Sync OpenCode spec` workflow does this nightly and opens a pull request that updates `spec/contract.json`,
-`openapi.json` and `stainless.yml`. When it is merged, the `sdk` workflow regenerates the SDK with Ferrule and opens
-a `ferrule/regenerate` pull request labelled with the semver bump of the public API change. To do it locally:
+The `Sync OpenCode` workflow (`.github/workflows/sync-spec.yml`) does this nightly, or for one version when run by
+hand. It opens one pull request, `sync/opencode-<version>`, with one commit holding all of it: the exported
+`spec/contract.json`, `openapi.json` and `stainless.yml` (new operations get a method where their client path puts
+them), the live job's `@opencode/cli` pin, `opencode.API_VERSION` and the SDK regenerated with Ferrule. Then:
+
+- **No breaking change** (`ferrule verify` against the base branch): auto-merge is turned on, so the PR rebases
+  onto `main` once the required checks pass, and that merge releases to PyPI. The commit subject is
+  `feat: sync with OpenCode <version>` when the API gained names, `fix:` otherwise.
+- **Breaking change**: the subject is `feat!:` (a minor release below 1.0), the PR is labelled `breaking`, lists
+  the changes and waits for a maintainer.
+- **Merge conflict** with custom code: the PR carries the conflict markers and the label `conflict`; resolve
+  them, squash the branch into one commit and keep its `Ferrule-Generated-From:` trailer.
+
+The workflow runs in two jobs. `export` runs the third-party npm code with a read-only token and no secrets, and
+hands over a patch that may only touch the spec, config and extractor files. `pull-request` regenerates and opens
+the PR with the `SDK_BOT_TOKEN` secret, because a push or PR made with the default `GITHUB_TOKEN` starts no
+workflows: the PR's checks would never run and the merge would not release. It fails with an error naming the
+secret when it is missing. To create it:
+
+1. GitHub → Settings → Developer settings → Fine-grained personal access tokens → Generate new token.
+2. Resource owner: `shrijayan`; repository access: only `shrijayan/opencode-python-sdk`; an expiry you will
+   renew.
+3. Repository permissions: **Contents: Read and write**, **Pull requests: Read and write** (Metadata: Read is
+   added for you). No other permission is needed: the sync never changes `.github/workflows/`.
+4. This repository → Settings → Secrets and variables → Actions → New repository secret, named `SDK_BOT_TOKEN`.
+
+The repository allows auto-merge, and `main`'s ruleset makes it wait for the required checks. The Ferrule commit
+the SDK is generated with is `FERRULE_REF` in the workflow; after bumping it, run the workflow by hand to
+regenerate. To do the same locally:
 
 ```bash
 cd codegen/extract
@@ -82,8 +108,9 @@ ferrule regenerate --repo . --spec openapi.json --config stainless.yml
 ```
 
 `ferrule regenerate` commits the new generation on the `generated` branch and merges it into the current branch,
-so hand-written code, edits to generated files and the `keep_files` of `stainless.yml` survive. Review the diff of
-`api.md`, and update the README version table if the OpenCode minor version changed.
+so hand-written code, edits to generated files and the `keep_files` of `stainless.yml` survive. Ferrule formats
+with the `ruff` on `PATH` (or `FERRULE_RUFF`); use ruff 0.17.1, as the workflow does, or the output differs.
+Review the diff of `api.md`.
 
 ## Changing generated code
 
@@ -105,6 +132,10 @@ on `main` as written:
 | `feat: add session.run helper` | minor |
 | `feat!: rename Opencode.server` or a `BREAKING CHANGE:` footer | major (minor while below 1.0) |
 | anything else (`chore:`, `refactor:`, ...) | patch |
+
+A `sync/opencode-<version>` PR has one commit whose subject the workflow takes from `ferrule verify`, so an OpenCode
+release that only adds API releases a minor version and one that breaks it waits for review. The auto-merge is
+made with `SDK_BOT_TOKEN`, so the push to `main` starts the Release workflow like a maintainer's merge does.
 
 The version comes from git tags (`hatch-vcs`); there is no version number to edit. To release without package
 changes, run the Release workflow manually with **force**.

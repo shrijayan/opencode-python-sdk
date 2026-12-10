@@ -2,7 +2,7 @@
 
 | `opencode-python-sdk` | OpenCode server |
 | --- | --- |
-| 0.3.x | 2.5.x |
+| 0.3.0 and later | 2.5.1 and later: each OpenCode release gets an SDK release |
 | 0.1.x, 0.2.x | 2.1.x |
 
 `opencode.API_VERSION` is the server version the client was generated from.
