@@ -29,7 +29,7 @@ dependencies = [
   "anyio>=4.4,<5",
   "distro>=1.7,<2",
   "httpx>=0.27,<1",
-  "pydantic>=2.12,<3",
+  "pydantic<3,>=2.12",
   "sniffio",
   "typing-extensions>=4.14,<5",
 ]
@@ -47,7 +47,7 @@ pty = [
 ]
 aiohttp = [
     "aiohttp>=3.10,<4",
-    "httpx-aiohttp>=0.1.9,<0.3",
+    "httpx-aiohttp>=0.1.9,<0.4",
 ]
 
 [dependency-groups]
@@ -55,8 +55,8 @@ dev = [
   "dirty-equals>=0.6",
   "mypy==1.17.0",  # the version the generated code is checked with
   # pydantic 2.13 adds a model_dump parameter the runtime's override does not take yet.
-  "pydantic<2.13",
-  "pyright==1.1.399",  # the version the generated code is checked with
+  "pydantic<2.15",
+  "pyright==1.1.414",  # the version the generated code is checked with
   "pytest>=8.4",
   "pytest-asyncio>=1",
   "httpx-aiohttp>=0.1.9",
