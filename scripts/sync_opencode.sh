@@ -47,7 +47,7 @@ if git rev-parse --verify --quiet refs/remotes/origin/generated >/dev/null; then
   git branch --force generated refs/remotes/origin/generated
 fi
 status=0
-"$FERRULE" regenerate --repo . --spec openapi.json --config stainless.yml || status=$?
+"$FERRULE" regenerate --repo . --spec openapi.json --config ferrule.yml || status=$?
 if [[ "$status" -eq 1 ]]; then
   conflict="$(git for-each-ref --format='%(refname:short)' 'refs/heads/ferrule/conflict-*' | head -n 1)"
   [[ -n "$conflict" ]] || { echo "::error::ferrule regenerate failed" >&2; exit 1; }
@@ -99,7 +99,7 @@ if [[ "$conflict" == "false" ]]; then
   git commit --quiet --message "$subject" --message "$body" ${trailer[@]+"${trailer[@]}"}
 fi
 
-pr_body="Automated sync with \`@opencode/protocol@$VERSION\`: the contract, \`openapi.json\`, \`stainless.yml\`, the live job's CLI pin and the Ferrule regeneration, in one commit.
+pr_body="Automated sync with \`@opencode/protocol@$VERSION\`: the contract, \`openapi.json\`, \`ferrule.yml\`, the live job's CLI pin and the Ferrule regeneration, in one commit.
 
 | Public API against \`$BASE\` | Count |
 | --- | --- |

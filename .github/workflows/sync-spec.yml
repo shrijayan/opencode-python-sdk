@@ -60,7 +60,7 @@ jobs:
       - name: Convert the contract and update the config
         run: |
           uv run --no-project --python 3.12 python scripts/opencode/contract_to_openapi.py spec/contract.json openapi.json
-          uv run --no-project --python 3.12 python scripts/opencode/config_models.py openapi.json stainless.yml
+          uv run --no-project --python 3.12 python scripts/opencode/config_models.py openapi.json ferrule.yml
       - id: diff
         run: |
           git add --all --intent-to-add
