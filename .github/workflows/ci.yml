@@ -27,11 +27,11 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pyright
       - run: uv run mypy
-      - name: openapi.json and stainless.yml match spec/contract.json
+      - name: openapi.json and ferrule.yml match spec/contract.json
         run: |
           uv run --no-project --python 3.12 python scripts/opencode/contract_to_openapi.py spec/contract.json openapi.json
-          uv run --no-project --python 3.12 python scripts/opencode/config_models.py openapi.json stainless.yml
-          git diff --exit-code -- openapi.json stainless.yml
+          uv run --no-project --python 3.12 python scripts/opencode/config_models.py openapi.json ferrule.yml
+          git diff --exit-code -- openapi.json ferrule.yml
 
   test:
     name: Test (Python ${{ matrix.python }}, ${{ matrix.os }})

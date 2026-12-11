@@ -522,13 +522,13 @@ changes. See the [releases page](https://github.com/shrijayan/opencode-python-sd
 ## How it is built
 
 ```
-@opencode/protocol (npm) ─bun codegen/extract─▶ spec/contract.json ─scripts/opencode─▶ openapi.json + stainless.yml ─ferrule─▶ src/opencode
+@opencode/protocol (npm) ─bun codegen/extract─▶ spec/contract.json ─scripts/opencode─▶ openapi.json + ferrule.yml ─ferrule─▶ src/opencode
 ```
 
 1. `codegen/extract/extract.ts` loads `ClientApi` from the published `@opencode/protocol` package and exports
    every endpoint, its inputs, outputs and declared errors, and every schema as JSON Schema.
 2. `scripts/opencode/contract_to_openapi.py` turns the contract into `openapi.json`, and
-   `scripts/opencode/config_models.py` keeps the model names in `stainless.yml`.
+   `scripts/opencode/config_models.py` keeps the model names in `ferrule.yml`.
 3. [Ferrule](https://github.com/shrijayan/ferrule) generates the client from those two files: models
    (`opencode/types`), resources (`opencode/resources`), the runtime (transport, retries, streaming, pagination),
    the tests under `tests/` and [api.md](api.md). `ferrule.lock` lists every generated file.
