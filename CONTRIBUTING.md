@@ -93,9 +93,19 @@ secret when it is missing. To create it:
    added for you). No other permission is needed: the sync never changes `.github/workflows/`.
 4. This repository → Settings → Secrets and variables → Actions → New repository secret, named `SDK_BOT_TOKEN`.
 
-The repository allows auto-merge, and `main`'s ruleset makes it wait for the required checks. The Ferrule commit
-the SDK is generated with is `FERRULE_REF` in the workflow; after bumping it, run the workflow by hand to
-regenerate. To do the same locally:
+The repository allows auto-merge, and `main`'s ruleset makes it wait for the required checks.
+
+The SDK follows the latest Ferrule release. The workflow resolves `shrijayan/ferrule`'s latest
+release tag at run time and regenerates when that tag is not the version `ferrule.lock` records as its
+generator (`ferrule-gen <version>`), even when the OpenCode spec did not change: the PR subject is then
+`fix: regenerate with Ferrule` (or `feat:` if the public API gained names). If the release lookup fails,
+or the lock carries no release version (an `unknown` generator, or the `0.0.0` Ferrule printed before it
+stamped releases), the comparison is against the pinned commit `FERRULE_REF` in the workflow instead. A
+regeneration that changes nothing opens no PR. To generate with one specific ref, run the workflow by
+hand and set the `ferrule_ref` input to a tag or a commit; that run only, the nightly runs go back to the
+latest release.
+
+To do the same locally:
 
 ```bash
 cd codegen/extract
