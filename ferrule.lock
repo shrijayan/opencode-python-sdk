@@ -1,6 +1,6 @@
 {
-  "config_sha256": "f17483dedceb757c49ac058256bc47c3c17b06801ccc992c10e1bb4ca72130c6",
-  "ferrule_version": "0.1.0",
+  "config_sha256": "f3abd2c018e65aba7d13db93dd24582f62c30c895445c5d74bb31dfa59bc415c",
+  "ferrule_version": "0.1.1",
   "files": {
     "AGENTS.md": "7f135189e8ab203aea9abecf018f905e395767cd38c24c2d22c3c1230c04c5e5",
     "api.md": "f5a474fb0f72edab8ffd9dd10a89b28fb41481185901872cb0eeb5705181120d",
@@ -1113,7 +1113,7 @@
     "tests/api_resources/integration/test_wellknown.py": "6f875993fb7bb0a33acdde7a84b66b06e27d2ba9442b06009932f87de17daa67",
     "tests/api_resources/mcp/__init__.py": "9e36a6e4132a941a78fd9e044311e0bf22e3dad2d760c839db2757c1730c20c2",
     "tests/api_resources/mcp/test_app.py": "1e017567d2946df3607083b8c3b5aab339e9364469b30b47d13acd04a7800b71",
-    "tests/api_resources/mcp/test_client.py": "81a2000f143d021f086ee84e31c868cc90be8f7acac3c807bc3583d5b606e039",
+    "tests/api_resources/mcp/test_client.py": "57a764c082957cdba3cc865a7c5bd0eaa23912959624acab6fbc0163cbf383ea",
     "tests/api_resources/mcp/test_resource.py": "9da53a0f18921b820d1df920ccc86deac6d961766d6a3bfa513ea0bcfe71b1ff",
     "tests/api_resources/migration/__init__.py": "9e36a6e4132a941a78fd9e044311e0bf22e3dad2d760c839db2757c1730c20c2",
     "tests/api_resources/migration/test_v1.py": "53cf87accc6a464ab2828563d4f3cc68aab2969b317631d7aec8bbe92a07d21e",
@@ -1181,8 +1181,8 @@
     "tests/test_utils/test_typing.py": "b58cab7b11368954ea12e8592cb24fac1ff6ebad860f5400f80ccb22623c0414",
     "tests/utils.py": "e43293d335e2a8744ed14ac300814b7267e0b7c0e6d9a1869bdd3f482007299e"
   },
-  "forge_commit": "91f52a40c746e8a2ac0271d8be0b7c82cdf28798",
-  "generator": "ferrule-gen 0.0.0",
+  "forge_commit": "8d83a11f34ed1070b50a8d5c4fc83829e8a50d6b",
+  "generator": "ferrule-gen 0.1.1",
   "lock_version": 2,
   "spec_sha256": "887ed472e7e5eedac02feeb12c7d231e80252a07c044d2b83433af366d10dcb8"
 }
