@@ -19,21 +19,21 @@ class TestClient:
 
     @parametrize
     def test_method_token(self, client: Opencode) -> None:
-        client = client.mcp.client.token(
+        client_ = client.mcp.client.token(
             name="name",
         )
-        assert_matches_type(ClientTokenResponse, client, path=["response"])
+        assert_matches_type(ClientTokenResponse, client_, path=["response"])
 
     @parametrize
     def test_method_token_with_all_params(self, client: Opencode) -> None:
-        client = client.mcp.client.token(
+        client_ = client.mcp.client.token(
             name="name",
             location={
                 "directory": "string",
             },
             x_opencode_ticket="x-opencode-ticket",
         )
-        assert_matches_type(ClientTokenResponse, client, path=["response"])
+        assert_matches_type(ClientTokenResponse, client_, path=["response"])
 
     @parametrize
     def test_raw_response_token(self, client: Opencode) -> None:
@@ -43,8 +43,8 @@ class TestClient:
 
         assert response.is_closed is True
         assert response.http_request.headers.get("X-Stainless-Lang") == "python"
-        client = response.parse()
-        assert_matches_type(ClientTokenResponse, client, path=["response"])
+        client_ = response.parse()
+        assert_matches_type(ClientTokenResponse, client_, path=["response"])
 
     @parametrize
     def test_streaming_response_token(self, client: Opencode) -> None:
@@ -54,8 +54,8 @@ class TestClient:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
 
-            client = response.parse()
-            assert_matches_type(ClientTokenResponse, client, path=["response"])
+            client_ = response.parse()
+            assert_matches_type(ClientTokenResponse, client_, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
